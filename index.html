@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фабрика эмоций · Звук и реклама, которые продают</title>
+<meta name="description" content="Аудиоролики, мелодии бренда, музыка и песни на заказ для бизнеса. Самара и вся Россия.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Фабрика эмоций">
+<meta property="og:title" content="Фабрика эмоций · Звук и реклама, которые продают">
+<meta property="og:description" content="Аудиоролики, мелодии бренда, песни на заказ, баннеры и сайты. До 26 декабря скидка 50 %.">
+<meta property="og:url" content="https://moodzefactory.ru/">
+<meta property="og:image" content="https://moodzefactory.ru/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 96'%3E%3Cpath d='M30 3C14 3 3 16 3 32c0 19 15 34 24 38l-3 5h12l-3-5c9-4 24-19 24-38C57 16 46 3 30 3z' fill='%23FF2D75'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-wet-paint-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Dela Gothic One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dela-gothic-one-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Dela Gothic One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dela-gothic-one-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik Mono One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-mono-one-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Rubik Mono One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-mono-one-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik Spray Paint';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-spray-paint-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Rubik Spray Paint';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-spray-paint-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik Wet Paint';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-wet-paint-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Rubik Wet Paint';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-wet-paint-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@property --c{syntax:'<color>';inherits:true;initial-value:#FF2D75}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#8A1CFF}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+@property --q{syntax:'<number>';inherits:true;initial-value:0}
+:root{--bg:#0A0A0C;--tx:#F4F1EA;--mut:rgba(244,241,234,.62);--line:rgba(244,241,234,.12);
+  --pas:#FF2D75;--joy:#FFD23F;--drive:#FF6A1F;--trust:#4C6BFF;
+  --c:#FF2D75;--c2:#8A1CFF;--beat:.833s;--p:0;--q:0;--ease:cubic-bezier(.2,.8,.2,1)}
+body[data-mood=pas]{--c:#FF2D75;--c2:#8A1CFF;--beat:.833s}
+body[data-mood=joy]{--c:#FFD23F;--c2:#FF8A00;--beat:.517s}
+body[data-mood=drive]{--c:#FF6A1F;--c2:#FF1F3D;--beat:.476s}
+body[data-mood=trust]{--c:#4C6BFF;--c2:#2BD4C4;--beat:.714s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:300 16px/1.6 Unbounded,system-ui,sans-serif;
+  transition:--c .6s var(--ease),--c2 .6s var(--ease);overflow-x:hidden}
+h1,h2,h3{font-family:"Dela Gothic One",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.04;margin:0}
+b,strong{font-weight:600}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.kick{font:400 12px/1 "Rubik Mono One";letter-spacing:.14em;text-transform:uppercase;color:var(--c);transition:color .6s}
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:16px 4vw;
+  background:linear-gradient(#0A0A0Ccc,#0A0A0C00);transition:background .3s}
+.hdr.sc{background:#0A0A0Cd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 15px "Dela Gothic One"}
+.logo i{scale:calc(1 + var(--p)*.25);width:22px;height:22px;border-radius:50% 50% 50% 8px;background:radial-gradient(circle at 30% 30%,#fff8,transparent 40%),linear-gradient(135deg,var(--c),var(--c2));transform:rotate(-45deg)}
+.hdr nav{display:flex;gap:24px;margin-left:auto}
+.hdr nav a{text-decoration:none;font-size:15px;color:var(--mut)}
+.hdr nav a:hover{color:var(--tx)}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:12px 20px;
+  background:var(--c);color:#0A0A0C;font:400 15px "Dela Gothic One";box-shadow:0 0 calc(var(--p)*26px) color-mix(in srgb,var(--c) 70%,transparent);text-decoration:none;white-space:nowrap;
+  transition:transform .25s var(--ease),background .6s}
+.cta:hover{transform:translateY(-2px)}
+.hdr .cta{padding:10px 18px;font-size:15px}
+/* sound corner */
+.snd{position:fixed;right:18px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);background:#141418e6;backdrop-filter:blur(8px);display:grid;place-items:center}
+.snd svg{width:22px;height:22px}
+.snd .off{display:none}.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block}
+.snd span{position:absolute;right:62px;white-space:nowrap;font-size:13px;color:var(--mut);opacity:0;transition:opacity .3s}
+.snd:hover span{opacity:1}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:96px 4vw 64px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;
+  background:radial-gradient(40% 35% at 50% 38%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),
+  radial-gradient(35% 30% at 70% 70%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%);
+  animation:flow calc(var(--beat)*16) ease-in-out infinite alternate;opacity:calc(.7 + var(--p)*.3)}
+@keyframes flow{to{transform:translate3d(-4%,3%,0) rotate(6deg) scale(1.05)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.mic{position:relative;width:clamp(96px,min(15vw,20vh),170px);aspect-ratio:1;margin-bottom:6px;border:0;background:none;padding:0;
+  -webkit-tap-highlight-color:transparent}
+.mic svg{position:relative;z-index:2;width:100%;height:100%;overflow:visible;transform:translateY(calc(var(--p)*-5px)) scale(calc(1 + var(--p)*.13)) rotate(calc(var(--q)*-4deg));transform-origin:50% 70%}
+.mic .ring{position:absolute;inset:18%;border-radius:50%;border:2px solid var(--c);opacity:0;z-index:1;pointer-events:none}
+.mic .glow{transition:fill .6s}
+.mic .halo{opacity:calc(.2 + var(--p)*.6)}
+.title{position:relative;margin-top:6px}
+h1{font-family:"Rubik Wet Paint",sans-serif;font-size:clamp(46px,min(11vw,18vh),178px);text-transform:uppercase;line-height:.9;letter-spacing:0;
+  scale:calc(1 + var(--p)*.03);filter:drop-shadow(0 0 calc(var(--p)*22px) color-mix(in srgb,var(--c) 75%,transparent));
+  background:linear-gradient(100deg,var(--c) 10%,var(--c2) 55%,var(--c) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:sheen 8s linear infinite;opacity:0;transition:opacity .6s ease}
+h1 span{display:block}
+h1.on{opacity:1}
+@keyframes sheen{to{background-position:-200% 0}}
+.drips{position:absolute;left:8%;right:8%;top:calc(100% - 4px);height:170px;filter:url(#goo);pointer-events:none;z-index:-1;opacity:0;transition:opacity 1s .2s}
+h1.on~.drips{opacity:1}
+.drips b{position:absolute;left:0;right:0;top:0;height:12px;border-radius:12px;background:var(--c);transition:background .6s}
+.drips i{position:absolute;top:0;width:var(--w,16px);height:var(--w,16px);border-radius:50%;background:var(--c);
+  animation:drip calc(var(--beat)*var(--n,8)) cubic-bezier(.5,0,.8,.6) infinite;animation-delay:calc(var(--beat)*var(--dn,0));transition:background .6s}
+@keyframes drip{0%{transform:translateY(-4px) scale(.7)}35%{transform:translateY(10px) scale(1)}100%{transform:translateY(160px) scale(.45);opacity:0}}
+.lead{max-width:620px;margin:46px auto 0;font-size:clamp(17px,1.6vw,21px);color:var(--mut)}
+.lead b{color:var(--tx);font-weight:500}
+.moods{display:flex;gap:clamp(14px,3vw,34px);justify-content:center;margin-top:30px;flex-wrap:wrap}
+.moods{align-items:flex-end;min-height:clamp(110px,14vw,150px)}
+.bal{--m:#fff;position:relative;border:0;background:none;padding:0;width:clamp(54px,6.6vw,78px);-webkit-tap-highlight-color:transparent;
+  translate:0 calc(var(--p)*-9px);transition:filter .35s}
+.bal:nth-child(even){translate:0 calc(var(--q)*-9px)}
+.bal svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 40%;
+  scale:calc(1 + var(--p)*.05) calc(1 - var(--p)*.04);filter:drop-shadow(0 12px 18px color-mix(in srgb,var(--m) 45%,transparent))}
+.bal .str{transform-origin:30px 73px;rotate:calc((var(--q) - .5)*14deg)}
+.bal:hover svg,.bal:focus-visible svg{filter:drop-shadow(0 0 22px var(--m))}
+.bal[aria-pressed=true] svg{filter:drop-shadow(0 0 calc(10px + var(--p)*26px) var(--m))}
+.bal.pop svg{animation:pop .18s ease-in forwards}
+.bal.grow svg{animation:grow .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{40%{transform:scale(1.35)}100%{transform:scale(1.6);opacity:0}}
+@keyframes grow{0%{transform:scale(0) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+.splash{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0}
+#pop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}
+.chip.bc{padding:4px 6px;background:none;border-color:transparent;width:46px}
+.chip.bc svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .3s var(--ease)}
+.chip.bc[aria-pressed=true]{background:none}
+.chip.bc[aria-pressed=true] svg{transform:scale(1.18) translateY(-3px);filter:drop-shadow(0 0 10px var(--m))}
+.hint{margin-top:22px;font-size:13px;color:var(--mut);letter-spacing:.04em}
+.hint::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:8px;animation:blink calc(var(--beat)*2) infinite}
+@keyframes blink{50%{opacity:.2}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:46px;animation:mq 34s linear infinite;font:400 clamp(22px,2.6vw,34px) "Rubik Spray Paint";text-transform:uppercase}
+.mq em{font-style:normal;color:var(--c);transition:color .6s;display:inline-block;scale:calc(.8 + var(--p)*.7);rotate:calc(var(--p)*50deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(80px,11vw,150px) 0}
+#zayavka{padding-bottom:clamp(60px,7vw,96px)}
+#works{overflow-x:clip}
+.h2{font-size:clamp(30px,4.8vw,74px);text-transform:uppercase;margin:16px 0 0;scale:calc(1 + var(--p)*.018);transform-origin:left center;
+  text-shadow:0 0 calc(var(--p)*26px) color-mix(in srgb,var(--c) 55%,transparent)}
+.sub{color:var(--mut);max-width:620px;margin:20px 0 0;font-size:19px}
+/* tariffs */
+.tar{position:relative;overflow:hidden;isolation:isolate}
+.flood{position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 40%,#0A0A0C) 0%,#120f14 60%,#0A0A0C 100%);
+  clip-path:circle(var(--r,0%) at 50% 0%);will-change:clip-path}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+.card{--lvl:1;position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:26px 24px 24px;
+  background:#0d0d10d9;border:1px solid var(--line);display:flex;flex-direction:column;min-height:560px;
+  opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .4s}
+.tar.in .card{opacity:1;transform:none}
+.tar.in .card:nth-child(2){transition-delay:.08s}.tar.in .card:nth-child(3){transition-delay:.16s}.tar.in .card:nth-child(4){transition-delay:.24s}
+.card .paint{position:absolute;inset:-30%;z-index:-1;opacity:calc(.22 + var(--lvl)*.1);filter:blur(36px) saturate(calc(.6 + var(--lvl)*.25));
+  background:radial-gradient(30% 30% at 30% 30%,var(--c),transparent 70%),radial-gradient(28% 28% at 70% 60%,var(--c2),transparent 70%),radial-gradient(20% 20% at 40% 80%,var(--c),transparent 70%);
+  animation:swirl calc(16s / var(--lvl)) linear infinite;transition:opacity .5s,filter .5s;scale:calc(1 + var(--p)*.12)}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.card:hover,.card.sel{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.card:hover .paint,.card.sel .paint{opacity:calc(.45 + var(--lvl)*.12);filter:blur(28px) saturate(calc(1 + var(--lvl)*.45))}
+.card .lv{display:flex;gap:5px;margin-bottom:22px}
+.card .lv u{width:22px;height:6px;border-radius:6px;background:var(--line)}
+.card .lv u.f{background:var(--c);transition:background .6s;scale:1 calc(1 + var(--p)*1.2)}
+.card .lv u.f:nth-child(even){scale:1 calc(1 + var(--q)*1.2)}
+.card h3{font-size:clamp(20px,1.7vw,26px);text-transform:uppercase;overflow-wrap:anywhere}
+.card .what{margin:8px 0 0;font-weight:500}
+.card .tag{margin:14px 0 0;color:var(--mut);font-size:16px;min-height:72px}
+.card .pr{margin-top:20px;font:400 clamp(24px,2.2vw,32px) "Dela Gothic One"}
+.card .pr s{font:300 15px Unbounded;color:var(--mut);margin-left:10px;text-decoration-thickness:1.5px}
+.card .pr small{font:300 14px Unbounded;color:var(--mut);margin-right:6px}
+.badge{display:inline-block;margin-top:10px;font:400 11px/1.3 "Rubik Mono One";scale:calc(1 + var(--p)*.07);transform-origin:left center;padding:5px 10px;border-radius:99px;background:var(--c);color:#0A0A0C;transition:background .6s;align-self:flex-start}
+.card ul{list-style:none;padding:0;margin:20px 0 24px;font-size:15px}
+.card li{padding:9px 0;border-top:1px solid var(--line)}
+.card .cta{margin-top:auto;justify-content:center}
+.card .cta.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.card:hover .cta.ghost,.card.sel .cta.ghost{background:var(--c);color:#0A0A0C;border-color:transparent}
+.flex-note{margin-top:30px;display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border-radius:20px;border:1px dashed var(--line);color:var(--mut);max-width:860px}
+.flex-note b{color:var(--tx);font-weight:500}
+/* before after */
+.ba{position:relative;margin-top:44px;border-radius:26px;overflow:hidden;aspect-ratio:3/2;max-height:78vh;width:100%;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:calc(1.03 + var(--p)*.025)}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.ba .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:#0A0A0C;display:grid;place-items:center;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;bottom:16px;padding:6px 12px;border-radius:99px;background:#0A0A0Cb3;font-size:13px}
+.ba .lb.l{left:16px}.ba .lb.r{right:16px}
+/* works */
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.svc{position:relative;border-radius:24px;padding:26px 24px;border:1px solid var(--line);background:#0d0d10;overflow:hidden;isolation:isolate}
+.svc::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(30% 30% at 70% 20%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%);opacity:calc(.35 + var(--p)*.5);transition:background .6s}
+.svc svg{width:58px;height:58px;display:block;margin-bottom:18px;scale:calc(1 + var(--p)*.14);transform-origin:left bottom;color:var(--c);transition:color .6s}
+.svc:nth-child(even) svg{scale:calc(1 + var(--q)*.14)}
+.svc h3{font-size:clamp(19px,1.6vw,24px);text-transform:uppercase}
+.svc p{margin:10px 0 0;color:var(--mut);font-size:15px}
+.svc .badge{margin-top:16px}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:32px 0 0;margin:0}
+.work{border-radius:20px;padding:18px 18px 20px;background:#131317;border:1px solid var(--line);border-top:3px solid var(--wc);display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .3s var(--ease),border-color .3s}
+.work:hover{transform:translateY(-3px);border-color:var(--wc)}
+.work .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.work .typ{font:400 10px "Rubik Mono One";color:var(--wc);letter-spacing:.08em;text-transform:uppercase}
+.work .lbl{flex:none;font:400 9px "Rubik Mono One";letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.work .lbl.real{background:var(--wc);color:#0A0A0C;border-color:transparent}
+.work h3{font-size:17px;text-transform:uppercase;margin:2px 0 0}
+.work p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+@media(max-width:860px){.works{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.works{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:-4vw;padding-right:4vw;scrollbar-width:none}.works::-webkit-scrollbar{display:none}.work{scroll-snap-align:start}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;counter-reset:s}
+.step{padding:24px;border-radius:22px;border:1px solid var(--line);counter-increment:s}
+.step::before{content:"0" counter(s);font:400 18px "Rubik Wet Paint";color:var(--c);transition:color .6s;display:inline-block;scale:calc(1 + var(--p)*.35);transform-origin:left bottom}
+.step h3{font-size:19px;margin:18px 0 8px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.ava{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 40% 35%,var(--c),var(--c2) 60%,#0A0A0C 100%);display:grid;place-items:center;font:400 clamp(80px,12vw,170px) "Rubik Wet Paint";color:#0A0A0C;position:relative;overflow:hidden;scale:calc(1 + var(--p)*.025);box-shadow:0 0 calc(var(--p)*50px) color-mix(in srgb,var(--c) 55%,transparent)}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about p{font-size:20px;color:var(--mut)}
+.about p b{color:var(--tx);font-weight:500}
+/* faq */
+.faq{margin-top:40px;max-width:900px}
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:400 clamp(16px,1.5vw,20px) "Dela Gothic One"}
+.faq summary::after{content:"+";color:var(--c);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin:14px 0 0;max-width:720px}
+/* lead */
+.zay{border-radius:34px;padding:clamp(26px,5vw,64px);position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--line)}
+.zay::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--c) 32%,transparent),transparent 70%),radial-gradient(60% 70% at 0% 100%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%)}
+.zay-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:34px}
+.pick{margin:0 0 18px}
+.pick p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:9px 15px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--c);color:#0A0A0C;border-color:transparent;font-weight:600}
+.msgr{display:grid;gap:10px;margin-top:22px}
+.msgr a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;text-decoration:none;background:#ffffff0d;border:1px solid var(--line);font:400 16px "Dela Gothic One";transition:transform .25s var(--ease),background .3s}
+.msgr a:hover{transform:translateX(4px);background:#ffffff18}
+.msgr a i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font:400 13px "Rubik Mono One";color:#fff;flex:none}
+.msgr a small{margin-left:auto;font:300 13px Unbounded;color:var(--mut);font-size:13px}
+section[id],[id="zayavka"]{scroll-margin-top:84px}
+@media(max-width:420px){#zayavka .h2{font-size:7.2vw}}
+.payload{margin-top:14px;font:400 12px "Rubik Mono One";color:var(--mut)}
+.payload b{color:var(--c);font-weight:500}
+.nodata{margin:22px 0 0;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:flex-start}
+.nodata::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--c);transition:background .6s}
+form{display:grid;gap:12px}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--tx);background:#0A0A0C99;border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+input:focus,textarea:focus{border-color:var(--c)}
+textarea{min-height:96px;resize:vertical}
+.agree{display:flex;gap:10px;font-size:13px;color:var(--mut);align-items:flex-start}
+.agree input{margin-top:3px;accent-color:var(--c)}
+.agree a,.pol a{color:var(--tx)}
+.pol{margin:0;font-size:12px;color:var(--mut)}
+form .cta{justify-content:center;padding:16px}
+.ok{display:none;padding:14px 16px;border-radius:14px;background:#ffffff10;font-size:15px}
+/* footer */
+footer{padding:48px 0 90px;border-top:1px solid var(--line);margin-top:0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer b{display:block;color:var(--tx);font:400 22px "Rubik Wet Paint";margin-bottom:8px}
+/* cursor trail */
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1080px){.svcs{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.card{min-height:0}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  body{font-size:16px}
+  .hdr{gap:12px;padding:12px 4vw}.hdr nav{display:none}.hdr .cta{margin-left:auto;padding:9px 14px;font-size:14px}
+  .logo{font-size:13px}
+  .hero{padding-top:84px}
+  h1{font-size:min(12.5vw,15vh)}
+  .lead{margin-top:40px}
+  .drips{height:110px}
+  .cards{grid-template-columns:1fr}.card .tag{min-height:0}
+  .steps{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:28px}.ava{max-width:260px}
+  .zay-grid{grid-template-columns:1fr;gap:30px}
+  .svcs{grid-template-columns:1fr}
+  .snd{right:12px;bottom:12px;width:46px;height:46px}
+  .ba{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;--p:0!important;--q:0!important}
+  h1{opacity:1}.drips{display:none}.rv,.card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-mood="pas">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="bshade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
+</defs></svg>
+
+<header class="hdr" data-bt data-fixed>
+  <a class="logo" href="#top"><i></i>Фабрика эмоций</a>
+  <nav><a href="#tarify">Тарифы</a><a href="#works">Работы</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a></nav>
+  <a class="cta" href="#zayavka">Написать</a>
+</header>
+
+<button class="snd" id="snd" aria-pressed="false" aria-label="Звук">
+  <span id="sndTxt">Звук выключен</span>
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<main id="top">
+<section class="hero" id="hero" data-bt>
+  <div class="splash" id="splash"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <button class="mic" id="mic" aria-label="Микрофон: послушать и повторить взрыв">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#8a8a94"/></linearGradient>
+        <pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#0A0A0C" opacity=".55"/></pattern>
+      </defs>
+      <circle class="glow halo" cx="60" cy="40" r="34" fill="var(--c)"/>
+      <rect x="40" y="12" width="40" height="56" rx="20" fill="url(#mg)"/>
+      <rect x="40" y="12" width="40" height="56" rx="20" fill="url(#grill)"/>
+      <rect x="40" y="38" width="40" height="5" fill="var(--c)" class="glow"/>
+      <path d="M30 50a30 30 0 0 0 60 0" fill="none" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+      <rect x="57" y="80" width="6" height="18" rx="3" fill="#f4f1ea"/>
+      <rect x="42" y="98" width="36" height="6" rx="3" fill="#f4f1ea"/>
+    </svg>
+  </button>
+  <div class="title">
+    <h1 id="h1"><span>Фабрика</span><span>эмоций</span></h1>
+    <div class="drips" id="drips" aria-hidden="true"><b></b></div>
+  </div>
+  <p class="lead"><b>Звук и картинка, которые продают:</b> аудиоролики, мелодии бренда, музыка и песни на заказ, баннеры и сайты. Для бизнеса Самары и всей России.</p>
+  <div class="moods" id="moods" role="group" aria-label="Настроение музыки"></div>
+  <p class="hint">Лопните шар и послушайте</p>
+</section>
+
+<div class="mq" aria-hidden="true" data-bt><div>
+  <span>Аудиоролики</span><em>✺</em><span>Мелодии бренда</span><em>✺</em><span>Песни на заказ</span><em>✺</em><span>Музыка для бизнеса</span><em>✺</em><span>Баннеры и афиши</span><em>✺</em><span>Сайты</span><em>✺</em><span>Самара и вся Россия</span><em>✺</em>
+  <span>Аудиоролики</span><em>✺</em><span>Мелодии бренда</span><em>✺</em><span>Песни на заказ</span><em>✺</em><span>Музыка для бизнеса</span><em>✺</em><span>Баннеры и афиши</span><em>✺</em><span>Сайты</span><em>✺</em><span>Самара и вся Россия</span><em>✺</em>
+</div></div>
+
+<section class="sec tar" id="tarify" data-bt>
+  <div class="flood" id="flood"></div>
+  <div class="wrap">
+    <p class="kick">Тарифы</p>
+    <h2 class="h2">Выберите силу эффекта</h2>
+    <p class="sub">Чем сильнее эмоция, тем больше она делает для продаж. Начните с малого или сразу с главного.</p>
+    <div class="cards" id="cards"></div>
+    <div class="flex-note"><span style="font-size:26px">✍︎</span><div><b>Это стартовые цены.</b> Точную сумму называю после того, как вы опишете задачу. Скидка 50 % на отдельные услуги уже учтена и действует до 26 декабря.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="more" style="padding-top:0" data-bt>
+  <div class="wrap">
+    <p class="kick">Ещё умею</p>
+    <h2 class="h2 rv">Картинка и сайт к вашему звуку</h2>
+    <div class="svcs">
+      <article class="svc rv">
+        <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="46" height="40" rx="6"/><path d="M6 39l13-12 10 9 8-7 15 12"/><circle cx="40" cy="20" r="4.5" fill="currentColor"/></svg>
+        <h3>Баннеры и афиши</h3>
+        <p>Посты, сторис, обложки сообщества и афиши в одном стиле с вашим звуком.</p>
+        <span class="badge">Цена после описания задачи</span>
+      </article>
+      <article class="svc rv">
+        <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="48" height="42" rx="6"/><path d="M5 18h48"/><circle cx="11" cy="13" r="1.6" fill="currentColor"/><circle cx="17" cy="13" r="1.6" fill="currentColor"/><path d="M14 30h18M14 38h12"/><circle cx="42" cy="34" r="6" fill="currentColor"/></svg>
+        <h3>Сайт-визитка</h3>
+        <p>Яркий сайт с музыкой и эффектами, как этот. Клиенты пишут вам сразу в мессенджер.</p>
+        <span class="badge">Цена после описания задачи</span>
+      </article>
+      <article class="svc rv">
+        <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h42v26H26l-11 9v-9H8z"/><circle cx="21" cy="25" r="2.4" fill="currentColor"/><circle cx="29" cy="25" r="2.4" fill="currentColor"/><circle cx="37" cy="25" r="2.4" fill="currentColor"/></svg>
+        <h3>Бот для заявок</h3>
+        <p>Бот во ВКонтакте или Max сразу отвечает клиенту и передаёт заявку вам.</p>
+        <span class="badge">Цена после описания задачи</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ba" data-bt>
+  <div class="wrap">
+    <p class="kick">Было и стало</p>
+    <h2 class="h2 rv">Одна витрина, две истории</h2>
+    <p class="sub rv">Потяните ползунок: пример того, как меняется кофейня с новогодней рекламой.</p>
+    <div class="ba rv" id="baBox">
+      <img src="img/cafe-before.jpg" alt="Кофейня без рекламы" loading="lazy">
+      <img class="after" src="img/cafe-after.jpg" alt="Кофейня с новогодним оформлением и рекламой" loading="lazy">
+      <span class="bar"></span><span class="lb l">Было</span><span class="lb r">Стало</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить было и стало">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="works" style="padding-top:0" data-bt>
+  <div class="wrap">
+    <p class="kick">Работы</p>
+    <h2 class="h2 rv">Работы и идеи</h2>
+    <p class="sub rv">Что я уже сделал и что могу сделать для вашего бизнеса.</p>
+    <div class="works" id="worksList"></div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:0" data-bt>
+  <div class="wrap">
+    <p class="kick">Как работаем</p>
+    <h2 class="h2 rv">Четыре шага до готового звука</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Вы пишете задачу</h3><p>Пара фраз или голосовое во ВКонтакте, Max или Telegram: что за бизнес, где будет звучать, какое настроение.</p></div>
+      <div class="step rv"><h3>Идея и цена</h3><p>В тот же день присылаю идею, пример настроения и точную стоимость. Это бесплатно.</p></div>
+      <div class="step rv"><h3>Делаю</h3><p>Сценарий, музыка, озвучка, картинки. Сроки от 2 рабочих дней.</p></div>
+      <div class="step rv"><h3>Правки и файлы</h3><p>Две правки входят в цену. Отдаю файлы для зала и соцсетей, а для эфира готовлю их по требованиям станции.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" data-bt>
+  <div class="wrap about">
+    <div class="ava rv" id="ava"><span>С</span></div>
+    <div class="rv">
+      <p class="kick">Кто делает</p>
+      <h2 class="h2">Станислав</h2>
+      <p><b>Делаю рекламу для бизнеса и знаю, как звук продаёт.</b> Пишу сценарии, подбираю музыку и голос, свожу ролики, рисую баннеры и афиши, делаю сайты. Работаю с Самарой и всей Россией.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0" data-bt>
+  <div class="wrap">
+    <p class="kick">Вопросы</p>
+    <h2 class="h2 rv">Коротко о главном</h2>
+    <div class="faq">
+      <details><summary>Сколько стоит?</summary><p>Цены на тарифах стартовые. Точную сумму называю после того, как вы опишете задачу. До 26 декабря на отдельные услуги скидка 50 %, она уже учтена в ценах. Новогодний комплект от 12 900 ₽.</p></details>
+      <details><summary>Как быстро?</summary><p>Аудиоролик от 2 рабочих дней, комплект от 3, песня от 5. Если горит, скажите: постараюсь быстрее.</p></details>
+      <details><summary>Сколько правок?</summary><p>Две правки входят в цену. Обычно хватает одной.</p></details>
+      <details><summary>Можно использовать на радио и в соцсетях?</summary><p>Да. По договору вы получаете право использовать работу в своей рекламе: в зале, в соцсетях и на сайте. Для эфира на радио беру музыку только с коммерческой лицензией и готовлю файл по требованиям станции.</p></details>
+      <details><summary>Как с вами связаться?</summary><p>Напишите во ВКонтакте, Max или Telegram. На сайте ничего вводить не нужно, ваши данные остаются только в переписке.</p></details>
+      <details><summary>Как оплатить?</summary><p>Предоплата 50 %, остальное после того, как вы примете работу.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="zayavka" style="padding-top:0" data-bt>
+  <div class="wrap">
+    <div class="zay">
+      <p class="kick">Заявка</p>
+      <h2 class="h2">Напишите<br>в&nbsp;мессенджер</h2>
+      <div class="zay-grid">
+        <div>
+          <p class="sub" style="margin-top:0">Выберите настроение и тариф, и я сразу пойму, что вам нужно. Можно и ничего не выбирать, просто напишите.</p>
+          <div class="pick" style="margin-top:24px"><p>Настроение</p><div class="chips" id="moodChips"></div></div>
+          <div class="pick"><p>Тариф</p><div class="chips" id="tarChips"></div></div>
+        </div>
+        <div class="msgr-col">
+          <div class="msgr" style="margin-top:0">
+            <a href="#zayavka" data-k="vk"><i style="background:#0077FF">ВК</i>ВКонтакте<small>→</small></a>
+            <a href="#zayavka" data-k="max"><i style="background:linear-gradient(135deg,#3A7BFF,#9B3BFF)">M</i>Max<small>→</small></a>
+            <a href="#zayavka" data-k="tg"><i style="background:#229ED9">TG</i>Telegram<small>→</small></a>
+          </div>
+          <p class="payload">При переходе скопируется текст: <b id="pl">Страсть · Взрыв</b></p>
+          <p class="nodata">На сайте нет форм и счётчиков: он ничего не собирает. Вы пишете туда, где вам удобно.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Фабрика эмоций</b>Звук и реклама для бизнеса<br>moodzefactory.ru</div>
+    <div>Самара и вся Россия</div>
+    <div><a href="#zayavka">Обсудить задачу</a><br><a href="#top">Наверх</a></div>
+  </div>
+</footer>
+<canvas id="trail" aria-hidden="true"></canvas>
+<canvas id="pop" aria-hidden="true"></canvas>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer:fine)').matches;
+const MOB=innerWidth<760;
+/* ссылки на мессенджеры: вставить после регистрации, например vk:'https://vk.me/имя_сообщества' */
+const LINKS={vk:'https://vk.me/moodzefactory',max:'https://max.ru/u/f9LHodD0cOLL0trGHe5jAQdZM39jHtHJV3GkQgUn7IfWlNT_7473SYzLlsw',tg:'https://t.me/MoodzFactory'};
+const MOODS={pas:{n:'Страсть',c:['#FF2D75','#8A1CFF','#FF7AA8']},joy:{n:'Радость',c:['#FFD23F','#FF8A00','#FFF1A8']},drive:{n:'Драйв',c:['#FF6A1F','#FF1F3D','#FFB27A']},trust:{n:'Доверие',c:['#4C6BFF','#2BD4C4','#A9B8FF']}};
+const TARS=[
+ {k:'impuls',n:'Импульс',lvl:1,what:'Аудиоролик',tag:'Короткий точный удар: 15–30 секунд, после которых вас запоминают.',pr:'3 950 ₽',old:'7 900 ₽',b:'−50 % до 26 декабря',li:['Два варианта сценария','Озвучка, музыка и сведение','Версии для зала, соцсетей и мессенджеров','Две правки, готово за 2 рабочих дня']},
+ {k:'atmos',n:'Атмосфера',lvl:2,what:'Трек без слов или мелодия бренда',tag:'Музыка, в которой хочется остаться, или короткая тема, по которой вас узнают с первых нот.',pr:'4 950 ₽',old:'9 900 ₽',b:'−50 % до 26 декабря',li:['Трек 1–3 минуты под ваш бренд','Или мелодия бренда от 7\u00a0500\u00a0₽ вместо 15\u00a0000\u00a0₽','Короткая версия для звонков и сторис','Права на использование в рекламе']},
+ {k:'vzryv',n:'Взрыв',lvl:3,what:'Новогодний комплект',tag:'Всё сразу: звук, картинка и движение в одном стиле. Только до 26 декабря.',pr:'12 900 ₽',b:'Только до 26 декабря',li:['Аудиоролик 15–30 секунд','Три баннера: пост, сторис, обложка ВК','Видеоролик 15 секунд для Клипов ВК и сторис','Одна идея во всём, готово за 3 рабочих дня']},
+ {k:'gimn',n:'Гимн',lvl:4,what:'Песня под заказ',tag:'Ваша песня: её запоминают клиенты и поют сотрудники на корпоративе.',pr:'15 000 ₽',old:'30 000 ₽',b:'−50 % до 26 декабря',li:['Текст про ваш бизнес','Музыка и вокал','По две правки текста и звука','Версия без слов для фона']}
+];
+let mood='pas',tar='vzryv';
+try{const s=sessionStorage.getItem('fe_mood');if(s&&MOODS[s])mood=s}catch(e){}
+
+/* ---------- AUDIO ---------- */
+let AC=null,master=null,an=null,anBuf=null,soundOn=false,userMuted=false;const bus={};
+const N=n=>440*Math.pow(2,(n-69)/12);
+const SONG={
+ pas:{bpm:72,ch:[[50,53,57,62],[46,50,53,58],[41,45,48,53],[45,49,52,57]]},
+ joy:{bpm:116,ch:[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]]},
+ drive:{bpm:126,ch:[[52,55,59,64],[48,52,55,60],[55,59,62,67],[50,54,57,62]]},
+ trust:{bpm:84,ch:[[53,57,60,64],[48,52,55,59],[57,60,64,67],[55,59,62,65]]}
+};
+const seq={};
+/* Голос и настоящие треки. Положите файлы в папку audio/, и сайт возьмёт их сам.
+   Пока файла нет, играет встроенная музыка, а голоса нет. bpm: темп трека. */
+const VOICE={hello:'audio/voice-hello.wav',pas:'audio/voice-pas.wav',joy:'audio/voice-joy.wav',drive:'audio/voice-drive.wav',trust:'audio/voice-trust.wav'};
+const TRACK={pas:{src:'audio/track-pas.mp3',bpm:72},joy:{src:'audio/track-joy.mp3',bpm:116},drive:{src:'audio/track-drive.mp3',bpm:126},trust:{src:'audio/track-trust.mp3',bpm:84}};
+const have={};
+async function exists(u){if(u in have)return have[u];have[u]=false;
+  try{const r=await fetch(u,{method:'HEAD',cache:'no-store'});have[u]=r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')}catch(e){}return have[u]}
+if(location.protocol.startsWith('http'))[...Object.values(VOICE),...Object.values(TRACK).map(t=>t.src)].forEach(exists);
+const useTrack=m=>!!(TRACK[m]&&have[TRACK[m].src]);
+const bpmOf=m=>useTrack(m)?TRACK[m].bpm:SONG[m].bpm;
+const trackEl={};let voiceEl=null,voiceG=null;
+function initAudio(){
+  if(AC)return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=0;
+  const comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+  an=AC.createAnalyser();an.fftSize=512;master.connect(an);anBuf=new Float32Array(an.fftSize);
+  for(const m in SONG){const g=AC.createGain();g.gain.value=0;g.connect(master);bus[m]=g;seq[m]={step:0,next:0,t0:0,on:false}}
+  setInterval(tick,40);
+}
+function env(g,t,a,peak,dur,rel){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+Math.max(a,dur-rel));g.gain.exponentialRampToValueAtTime(0.0001,t+dur)}
+function pad(out,notes,t,dur,cut){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.Q.value=.4;const g=AC.createGain();f.connect(g);g.connect(out);env(g,t,Math.min(.6,dur*.3),.06,dur,dur*.35);
+  notes.forEach(n=>[-6,6].forEach(d=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=N(n);o.detune.value=d;o.connect(f);o.start(t);o.stop(t+dur+.05)}))}
+function pluck(out,n,t,dur,type,peak){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=N(n);o.connect(g);g.connect(out);env(g,t,.008,peak||.18,dur,dur*.9);o.start(t);o.stop(t+dur+.05)}
+function kick(out,t,p){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);o.connect(g);g.connect(out);env(g,t,.004,p||.55,.22,.2);o.start(t);o.stop(t+.25)}
+let noiseBuf=null;
+function hat(out,t,p){if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*.1,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=AC.createGain();s.connect(f);f.connect(g);g.connect(out);env(g,t,.002,p||.06,.06,.05);s.start(t)}
+function playStep(m,st,t){
+  const S=SONG[m],e=60/S.bpm/2,bar=Math.floor(st/8)%4,s=st%8,ch=S.ch[bar],o=bus[m];
+  if(m==='pas'){
+    if(s===0)pad(o,ch,t,e*8,700);
+    if(s===0||s===3)pluck(o,ch[0]-12,t,e*2.5,'sine',.3);
+    if(s===4)pluck(o,ch[3]+12,t,e*3,'sine',.07);
+  }else if(m==='joy'){
+    if(s===0)pad(o,ch,t,e*8,1400);
+    pluck(o,ch[[0,1,2,3,2,1,2,3][s]]+12,t,e*1.2,'triangle',.12);
+    if(s%2===0)pluck(o,ch[0]-12,t,e*.9,'sine',.22);
+    if(s%2===1)hat(o,t,.05);
+  }else if(m==='drive'){
+    if(s===0)pad(o,ch,t,e*8,1100);
+    if(s%2===0)kick(o,t,.5);
+    pluck(o,ch[0]-12,t,e*.8,'sawtooth',.07);
+    if(s%2===1)hat(o,t,.08);
+    if(s===3||s===6)pluck(o,ch[2]+12,t,e*.6,'square',.04);
+  }else{
+    if(s===0)pad(o,ch,t,e*8,800);
+    if(s%2===0)pluck(o,ch[[0,2,1,3][s/2]]+12,t,e*3,'sine',.1);
+    if(s===0)pluck(o,ch[0]-12,t,e*7,'sine',.2);
+  }
+}
+function tick(){
+  if(!AC)return;const now=AC.currentTime;
+  for(const m in seq){const q=seq[m];if(!q.on)continue;
+    if(q.next<now){q.next=now+.05;q.t0=q.next-q.step*60/SONG[m].bpm/2}
+    while(q.next<now+.15){playStep(m,q.step,q.next);q.step++;q.next+=60/SONG[m].bpm/2}}
+}
+function setMusic(m){
+  if(!AC)return;const t=AC.currentTime;
+  for(const k in bus){const g=bus[k].gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);
+    if(k===m){
+      if(useTrack(k)){if(!trackEl[k]){const a=new Audio(TRACK[k].src);a.loop=true;a.preload='auto';AC.createMediaElementSource(a).connect(bus[k]);trackEl[k]=a}trackEl[k].play().catch(()=>{})}
+      else if(!seq[k].on){seq[k].on=true;seq[k].step=0;seq[k].next=t+.05;seq[k].t0=t+.05}
+      g.linearRampToValueAtTime(1,t+2)}
+    else{g.linearRampToValueAtTime(0,t+2);const kk=k;setTimeout(()=>{if(mood!==kk){seq[kk].on=false;trackEl[kk]&&trackEl[kk].pause()}},2200)}}
+}
+function setSound(on){
+  soundOn=on;$('#snd').setAttribute('aria-pressed',on);$('#sndTxt').textContent=on?'Звук включён':'Звук выключен';
+  if(!AC)return;const t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.55:0,t+.4);
+  if(on){AC.resume();setMusic(mood)}
+  else{Object.values(trackEl).forEach(a=>a.pause());voiceEl&&voiceEl.pause()}
+}
+function duck(on){if(!master||!soundOn)return;const t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.16:.55,t+.25)}
+async function say(key){
+  if(!AC||!soundOn||!VOICE[key]||!(await exists(VOICE[key])))return;
+  if(!voiceEl){voiceEl=new Audio();voiceG=AC.createGain();voiceG.gain.value=1;AC.createMediaElementSource(voiceEl).connect(voiceG);voiceG.connect(AC.destination);an&&voiceG.connect(an);voiceEl.onended=()=>duck(false)}
+  voiceEl.pause();voiceEl.src=VOICE[key];duck(true);voiceEl.play().catch(()=>duck(false));
+}
+function bulk(){
+  if(!AC||!soundOn)return;const t=AC.currentTime;
+  [[1100,240,0,.35],[700,180,.06,.18]].forEach(([a,b,d,p])=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;
+    o.type='sine';o.frequency.setValueAtTime(a,t+d);o.frequency.exponentialRampToValueAtTime(b,t+d+.1);o.connect(f);f.connect(g);g.connect(AC.destination);env(g,t+d,.004,p,.16,.14);o.start(t+d);o.stop(t+d+.2)});
+}
+function popSound(){
+  if(!AC||!soundOn)return;const t=AC.currentTime;hat(AC.destination,t,0);
+  const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;
+  const g=AC.createGain();s.connect(f);f.connect(g);g.connect(AC.destination);env(g,t,.002,.7,.09,.08);s.start(t);
+  const o=AC.createOscillator(),g2=AC.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(50,t+.12);o.connect(g2);g2.connect(AC.destination);env(g2,t,.003,.5,.16,.14);o.start(t);o.stop(t+.18);
+  setTimeout(bulk,90);
+}
+function firstGesture(){initAudio();if(!userMuted&&!soundOn)setSound(true)}
+$('#snd').addEventListener('click',()=>{initAudio();userMuted=soundOn;setSound(!soundOn)});
+
+/* ---------- MOOD ---------- */
+function applyMood(m,fromUser){
+  mood=m;document.body.dataset.mood=m;try{sessionStorage.setItem('fe_mood',m)}catch(e){}
+  $$('.bal').forEach(d=>d.setAttribute('aria-pressed',d.dataset.m===m));
+  setBeat();
+  $$('#moodChips .chip').forEach(d=>d.setAttribute('aria-pressed',d.dataset.v===m));
+  updPayload();
+  if(fromUser){firstGesture();if(fromUser!=='pop')bulk();if(soundOn)setMusic(m)}
+}
+const BALLOON=(c,sm)=>`<svg viewBox="0 0 60 96" aria-hidden="true">
+  <g class="str"><path d="M30 74c-5 6 5 10 0 15s5 6 0 7" stroke="#F4F1EA" stroke-opacity=".55" stroke-width="1.3" fill="none"/></g>
+  <path d="M30 3C14 3 3 16 3 32c0 19 15 34 24 38l-3 5h12l-3-5c9-4 24-19 24-38C57 16 46 3 30 3z" fill="${c}"/>
+  <path d="M30 3C14 3 3 16 3 32c0 19 15 34 24 38l-3 5h12l-3-5c9-4 24-19 24-38C57 16 46 3 30 3z" fill="url(#bshade)"/>
+  <ellipse cx="19" cy="21" rx="4.5" ry="9" fill="#fff" opacity=".6" transform="rotate(-28 19 21)"/>${sm?'':'<circle cx="25" cy="10" r="1.6" fill="#fff" opacity=".7"/>'}</svg>`;
+$('#moods').innerHTML=Object.entries(MOODS).map(([k,v])=>`<button class="bal" data-m="${k}" style="--m:${v.c[0]}" aria-pressed="false" aria-label="${v.n}">${BALLOON(v.c[0])}</button>`).join('');
+/* pop burst canvas */
+const pc=$('#pop'),px=pc.getContext('2d');let PP=[],popRun=false;
+function popBurst(x,y,cols){
+  const r=sizeCanvas(pc,MOB?1.5:2);px.setTransform(r,0,0,r,0,0);
+  const n=MOB?70:130;
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(MOB?3:4.5)*(.4+Math.random()*1.4),shred=i<12;
+    PP.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,r:shred?5+Math.random()*7:1.5+Math.random()*4,c:cols[(Math.random()*cols.length)|0],life:1,shred,rot:Math.random()*6.283,vr:(Math.random()-.5)*.4})}
+  if(!popRun){popRun=true;requestAnimationFrame(popDraw)}
+}
+let popLast=0;
+function popDraw(now){
+  const k=Math.min(4,popLast?(now-popLast)/16.7:1);popLast=now;
+  px.clearRect(0,0,innerWidth,innerHeight);
+  PP=PP.filter(p=>p.life>0);
+  for(const p of PP){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.16*k;p.vx*=Math.pow(.985,k);p.life-=(p.shred?.012:.018)*k;p.rot+=p.vr*k;
+    px.globalAlpha=Math.max(0,p.life);px.fillStyle=p.c;
+    if(p.shred){px.save();px.translate(p.x,p.y);px.rotate(p.rot);px.beginPath();px.ellipse(0,0,p.r,p.r*.45,0,0,6.283);px.fill();px.restore()}
+    else{px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill()}}
+  px.globalAlpha=1;
+  if(PP.length)requestAnimationFrame(popDraw);else{popRun=false;popLast=0;px.clearRect(0,0,innerWidth,innerHeight)}
+}
+function splash(x,y,cols){
+  const s=$('#splash'),hr=$('#hero').getBoundingClientRect(),sx=x-hr.left,sy=y-hr.top;
+  s.style.background=`radial-gradient(circle at ${sx}px ${sy}px,${cols[0]} 0,${cols[1]} 35%,transparent 75%)`;
+  s.animate([{clipPath:`circle(0px at ${sx}px ${sy}px)`,opacity:.75},{clipPath:`circle(${Math.hypot(hr.width,hr.height)}px at ${sx}px ${sy}px)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)'});
+}
+$$('.bal').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('pop'))return;
+  const m=b.dataset.m,cols=MOODS[m].c;firstGesture();popSound();
+  if(RM){applyMood(m,'pop');return}
+  const r=b.querySelector('svg').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.35;
+  b.classList.remove('grow');b.classList.add('pop');popBurst(x,y,cols);splash(x,y,cols);
+  setTimeout(()=>applyMood(m,'pop'),60);
+  setTimeout(()=>say(m),420);
+  setTimeout(()=>{b.classList.remove('pop');b.classList.add('grow')},620);
+}));
+
+/* ---------- INTRO: paint burst into title ---------- */
+const fx=$('#fx'),cx=fx.getContext('2d'),h1=$('#h1');
+function sizeCanvas(c,max){const r=Math.min(devicePixelRatio||1,max);c.width=c.clientWidth*r;c.height=c.clientHeight*r;return r}
+function targets(){
+  const hr=$('#hero').getBoundingClientRect(),off=document.createElement('canvas');off.width=hr.width;off.height=hr.height;const o=off.getContext('2d');
+  const cs=getComputedStyle(h1);o.fillStyle='#fff';o.textBaseline='alphabetic';
+  $$('#h1 span').forEach(sp=>{const r=sp.getBoundingClientRect(),fs=parseFloat(cs.fontSize);
+    o.font=`400 ${fs}px "Rubik Wet Paint"`;if('letterSpacing' in o)o.letterSpacing=cs.letterSpacing;
+    const txt=sp.textContent.toUpperCase(),mt=o.measureText(txt),asc=mt.actualBoundingBoxAscent,des=mt.actualBoundingBoxDescent;
+    o.fillText(txt,r.left-hr.left+(r.width-mt.width)/2,r.top-hr.top+(r.height-(asc+des))/2+asc)});
+  const d=o.getImageData(0,0,off.width,off.height).data,pts=[],st=MOB?4:5;
+  for(let y=0;y<off.height;y+=st)for(let x=0;x<off.width;x+=st)if(d[(y*off.width+x)*4+3]>128)pts.push([x,y]);
+  return pts;
+}
+let introRun=0;
+function intro(){
+  if(RM){h1.classList.add('on');return}
+  const run=++introRun;h1.classList.remove('on');fx.style.opacity=1;
+  const dpr=sizeCanvas(fx,MOB?1.5:2);cx.setTransform(dpr,0,0,dpr,0,0);
+  const hr=$('#hero').getBoundingClientRect(),mr=$('#mic').getBoundingClientRect();
+  const ox=mr.left-hr.left+mr.width/2,oy=mr.top-hr.top+mr.height*.35;
+  const pts=targets(),cnt=MOB?600:1700,P=[];
+  const pal=Object.values(MOODS).flatMap(v=>v.c.slice(0,2)),mc=MOODS[mood].c;
+  for(let i=0;i<cnt;i++){
+    const tp=pts.length?pts[(Math.random()*pts.length)|0]:[ox,oy],a=Math.random()*Math.PI*2,sp=(MOB?120:220)*(.4+Math.random()),free=i>cnt*.82;
+    P.push({a,sp,tx:tp[0]+(Math.random()-.5)*2,ty:tp[1]+(Math.random()-.5)*2,free,r:free?2+Math.random()*5:(MOB?1.3:1.8)+Math.random()*2,
+      c:Math.random()<.55?mc[(Math.random()*2)|0]:pal[(Math.random()*pal.length)|0],dl:Math.random()*.12});
+  }
+  const T=1900,t0=performance.now();let shown=false;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  function fr(now){
+    if(run!==introRun)return;
+    const t=(now-t0)/T;cx.clearRect(0,0,hr.width,hr.height);
+    for(const p of P){
+      const tt=Math.max(0,t-p.dl),bu=1-Math.pow(1-Math.min(1,tt/.28),2);
+      const ex=ox+Math.cos(p.a)*p.sp*bu,ey=oy+Math.sin(p.a)*p.sp*bu*.8;
+      let x,y,al=1;
+      if(p.free){const k=Math.min(1,tt/.9);x=ox+Math.cos(p.a)*p.sp*3.2*k;y=oy+Math.sin(p.a)*p.sp*2.2*k+260*k*k;al=1-k}
+      else{const e=ease(Math.min(1,Math.max(0,(tt-.22)/.55)));x=ex+(p.tx-ex)*e;y=ey+(p.ty-ey)*e;al=t>.82?Math.max(0,1-(t-.82)/.18):1}
+      if(al<=0)continue;cx.globalAlpha=al;cx.fillStyle=p.c;cx.beginPath();cx.arc(x,y,p.r,0,6.283);cx.fill();
+    }
+    cx.globalAlpha=1;
+    if(t>.74&&!shown){shown=true;h1.classList.add('on')}
+    if(t<1)requestAnimationFrame(fr);else cx.clearRect(0,0,hr.width,hr.height);
+  }
+  requestAnimationFrame(fr);
+}
+$('#mic').addEventListener('click',()=>{firstGesture();bulk();intro();setTimeout(()=>say('hello'),900)});
+
+/* drips */
+(()=>{const box=$('#drips'),n=MOB?5:11;for(let i=0;i<n;i++){const e=document.createElement('i');
+  e.style.cssText=`left:${6+Math.random()*86}%;--w:${(MOB?10:12)+Math.random()*(MOB?10:16)}px;--n:${6+((Math.random()*5)|0)};--dn:${-((Math.random()*8)|0)}`;box.appendChild(e)}})();
+
+/* ---------- TARIFFS ---------- */
+$('#cards').innerHTML=TARS.map(t=>`<article class="card" data-k="${t.k}" style="--lvl:${t.lvl}"><div class="paint"></div>
+  <div class="lv">${[1,2,3,4].map(i=>`<u class="${i<=t.lvl?'f':''}"></u>`).join('')}</div>
+  <h3>${t.n}</h3><p class="what">${t.what}</p><p class="tag">${t.tag}</p>
+  <div class="pr"><small>от</small>${t.pr}${t.old?`<s>${t.old}</s>`:''}</div><span class="badge">${t.b}</span>
+  <ul>${t.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <button class="cta ${t.k==='vzryv'?'':'ghost'}" data-k="${t.k}">Хочу так</button></article>`).join('');
+function applyTar(k){tar=k;$$('.card').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));$$('#tarChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===k));updPayload()}
+$$('.card .cta').forEach(b=>b.addEventListener('click',()=>{applyTar(b.dataset.k);bulk();$('#zayavka').scrollIntoView({behavior:RM?'auto':'smooth'})}));
+
+/* flood reveal */
+const tarSec=$('#tarify'),flood=$('#flood');let fl=0;
+function floodUpd(){const r=tarSec.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));
+  flood.style.setProperty('--r',(RM||MOB?150:p*150)+'%');if(p>.35)tarSec.classList.add('in');fl=0}
+addEventListener('scroll',()=>{$('.hdr').classList.toggle('sc',scrollY>40);if(!fl){fl=1;requestAnimationFrame(floodUpd)}},{passive:true});floodUpd();
+
+/* ---------- BEFORE/AFTER ---------- */
+const ba=$('#baBox');ba.querySelector('input').addEventListener('input',e=>ba.style.setProperty('--x',e.target.value+'%'));
+
+/* ---------- WORKS ---------- */
+const WORKS=[
+ {m:'drive',typ:'Радиоролик',h:'Ролик для кафе',p:'Рекламный ролик кафе для эфира на радио.',real:1},
+ {m:'trust',typ:'Сайт',h:'Фабрика эмоций',p:'Этот сайт: шары меняют настроение и музыку, всё движется в такт.',real:1},
+ {m:'joy',typ:'Афиша',h:'Афиша мероприятия',p:'Афиша для печати и соцсетей.',real:1},
+ {m:'joy',typ:'Мелодия бренда',h:'Кофейня',p:'Звонкие колокольчики в начале каждого ролика, в сторис и на кассе: кофейню узнают по звуку.'},
+ {m:'pas',typ:'Трек без слов',h:'Салон красоты',p:'Тёплый медленный трек для зала и короткая версия для сторис.'},
+ {m:'joy',typ:'Комплект «Взрыв»',h:'Магазин подарков',p:'Новогодняя кампания за неделю: аудиоролик, три баннера и видео в одном стиле.'},
+ {m:'drive',typ:'Аудиоролик',h:'Фитнес-клуб',p:'Энергичный ролик к открытию сезона: 20 секунд для радио и соцсетей.'},
+ {m:'trust',typ:'Песня',h:'Строительная компания',p:'Песня к юбилею фирмы про команду и годы работы, с вокалом и без.'}
+];
+$('#worksList').innerHTML=WORKS.map(w=>`<article class="work rv" style="--wc:${MOODS[w.m].c[0]}">
+  <div class="top"><span class="typ">${w.typ}</span><span class="lbl${w.real?' real':''}">${w.real?'Моя работа':'Идея'}</span></div>
+  <h3>${w.h}</h3><p>${w.p}</p></article>`).join('');
+
+/* ---------- LEAD ---------- */
+$('#moodChips').innerHTML=Object.entries(MOODS).map(([k,v])=>`<button type="button" class="chip bc" data-v="${k}" style="--m:${v.c[0]}" aria-pressed="false" aria-label="${v.n}">${BALLOON(v.c[0],1)}</button>`).join('');
+$('#tarChips').innerHTML=TARS.map(t=>`<button type="button" class="chip" data-v="${t.k}" aria-pressed="false">${t.n}</button>`).join('');
+$$('#moodChips .chip').forEach(c=>c.addEventListener('click',()=>applyMood(c.dataset.v,true)));
+$$('#tarChips .chip').forEach(c=>c.addEventListener('click',()=>{applyTar(c.dataset.v);bulk()}));
+function updPayload(){const pl=mood+'_'+tar;const tn=(TARS.find(t=>t.k===tar)||{}).n||'';$('#pl').textContent=MOODS[mood].n+(tn?' · '+tn:'');
+  const L={tg:'t.me/имя_бота?start='+pl,vk:'vk.me/имя_сообщества?ref='+pl+'&ref_source=site',max:'max.ru/имя_бота?start='+pl};
+  $$('.msgr a').forEach(a=>{const u=LINKS[a.dataset.k];if(u){a.href=u;a.target='_blank';a.rel='noopener';const sm=a.querySelector('small');if(sm)sm.textContent='→'}else a.title='Ссылка после регистрации: '+L[a.dataset.k]})}
+$$('.msgr a').forEach(a=>a.addEventListener('click',e=>{if(!LINKS[a.dataset.k]){e.preventDefault();return}
+  const tn=(TARS.find(t=>t.k===tar)||{}).n||'';const msg='Здравствуйте! Настроение: '+MOODS[mood].n+(tn?'. Тариф: '+tn:'')+'.';
+  try{navigator.clipboard.writeText(msg)}catch(_){}}));
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* ---------- cursor trail (desktop) ---------- */
+if(FINE&&!RM&&!MOB){
+  const tc=$('#trail'),tx=tc.getContext('2d');let pts=[],run=false;
+  const rs=()=>{const r=sizeCanvas(tc,2);tx.setTransform(r,0,0,r,0,0)};rs();addEventListener('resize',rs);
+  addEventListener('pointermove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(!run){run=true;requestAnimationFrame(draw)}},{passive:true});
+  function draw(now){pts=pts.filter(p=>now-p.t<480);tx.clearRect(0,0,innerWidth,innerHeight);
+    const col=getComputedStyle(document.body).getPropertyValue('--c').trim();
+    tx.lineCap='round';tx.strokeStyle=col;
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/480;tx.globalAlpha=k*.9;tx.lineWidth=1+k*7;tx.beginPath();tx.moveTo(a.x,a.y);tx.lineTo(b.x,b.y);tx.stroke()}
+    tx.globalAlpha=1;if(pts.length)requestAnimationFrame(draw);else{run=false;tx.clearRect(0,0,innerWidth,innerHeight)}}
+}
+
+/* ---------- BEAT: everything moves with the music ---------- */
+const BT=$$('[data-bt]'),vis=new Set(BT.filter(e=>e.hasAttribute('data-fixed')));
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else if(!e.target.hasAttribute('data-fixed')){vis.delete(e.target);e.target.style.setProperty('--p',0);e.target.style.setProperty('--q',0)}}),{rootMargin:'80px'});
+BT.forEach(e=>bio.observe(e));
+const rings=$$('.mic .ring');let lastBeat=-1,ringI=0,heroVis=true;
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe($('#hero'));
+function setBeat(){document.body.style.setProperty('--beat',(60/bpmOf(mood)).toFixed(3)+'s')}
+const SHAPE={pas:ph=>Math.exp(-ph*3.2),joy:ph=>Math.exp(-ph*6),drive:ph=>Math.exp(-ph*7),trust:ph=>.5+.5*Math.cos(ph*6.283)};
+function beatLoop(now){
+  const bl=60/bpmOf(mood);let b;
+  const q=seq[mood],te=trackEl[mood];
+  if(soundOn&&te&&!te.paused)b=te.currentTime/bl;
+  else if(AC&&soundOn&&q&&q.on&&AC.state==='running')b=(AC.currentTime-(AC.outputLatency||0)-q.t0)/bl;
+  else b=now/1000/bl;
+  if(b<0)b=0;
+  const ph=b%1,ph2=(b+.5)%1,f=SHAPE[mood];
+  let p=f(ph),qq=f(ph2)*.8;
+  if(Math.floor(b)%4===0)p=Math.min(1,p*1.15);
+  if(an&&soundOn){an.getFloatTimeDomainData(anBuf);let s=0;for(let i=0;i<anBuf.length;i+=4)s+=anBuf[i]*anBuf[i];const lv=Math.min(1,Math.sqrt(s/(anBuf.length/4))*4);p=Math.max(p,lv*.7)}
+  const ps=p.toFixed(3),qs=qq.toFixed(3);
+  for(const e of vis){e.style.setProperty('--p',ps);e.style.setProperty('--q',qs)}
+  const bi=Math.floor(b);
+  if(bi!==lastBeat){lastBeat=bi;if(heroVis&&rings.length){const r=rings[ringI++%rings.length];
+    r.animate([{transform:'scale(.6)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:bl*2200,easing:'cubic-bezier(.1,.6,.3,1)'})}}
+  requestAnimationFrame(beatLoop);
+}
+if(!RM){setBeat();requestAnimationFrame(beatLoop)}
+
+/* pause when hidden */
+document.addEventListener('visibilitychange',()=>{if(!AC)return;
+  if(document.hidden){AC.suspend();Object.values(trackEl).forEach(a=>a.pause());voiceEl&&voiceEl.pause()}
+  else if(soundOn){AC.resume();useTrack(mood)&&trackEl[mood]&&trackEl[mood].play().catch(()=>{})}});
+/* фото в блоке «Кто делает»: положите img/stanislav.jpg */
+(()=>{const im=new Image();im.alt='Станислав';im.onload=()=>{const a=$('#ava');a.textContent='';a.appendChild(im);a.classList.add('ph')};im.src='img/stanislav.jpg'})();
+
+/* start */
+applyMood(mood,false);applyTar(tar);
+let played=false;try{played=sessionStorage.getItem('fe_intro')==='1'}catch(e){}
+const go=()=>{if(played){h1.classList.add('on')}else{intro();try{sessionStorage.setItem('fe_intro','1')}catch(e){}}};
+(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>setTimeout(go,350));
+})();
+</script>
+</body>
+</html>
