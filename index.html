@@ -295,11 +295,6 @@ footer b{display:block;color:var(--tx);font:400 22px "Rubik Wet Paint";margin-bo
   .snd{right:12px;bottom:12px;width:46px;height:46px}
   .ba{aspect-ratio:4/5}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;--p:0!important;--q:0!important}
-  h1{opacity:1}.drips{display:none}.rv,.card{opacity:1;transform:none}
-}
-
 #moodChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 16px}
 #moodChips .bc{width:100%;padding:5px 0;font:300 12px "Moodze Text";color:var(--tx);border-radius:16px}
 #moodChips .bc[aria-pressed=true]{border-color:var(--m);background:#ffffff0a}
@@ -364,7 +359,6 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
     <div class="drips" id="drips" aria-hidden="true"><b></b></div>
   </div>
   <p class="lead"><b>Звук и картинка, которые продают:</b> аудиоролики, мелодии бренда, музыка и песни на заказ, баннеры и сайты. Для бизнеса по всей России.</p>
-  <button id="flight" type="button" class="chip" style="margin-top:16px;min-height:44px" hidden>Включить полёт шаров</button>
   <div class="moods" id="moods" role="group" aria-label="Настроение музыки"></div>
   <p class="hint">Лопните шар и послушайте</p>
 </section>
@@ -531,7 +525,7 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const FINE=matchMedia('(pointer:fine)').matches;
 const MOB=innerWidth<760;
 /* ссылки на мессенджеры: вставить после регистрации, например vk:'https://vk.me/имя_сообщества' */
@@ -746,7 +740,7 @@ function splash(x,y,cols){
 $$('.bal').forEach(b=>b.addEventListener('click',()=>{
   if(b.classList.contains('pop'))return;
   const m=b.dataset.m,cols=MOODS[m].c;firstGesture();popSound();
-  if(RM){applyMood(m,'pop');return}
+
   const r=b.querySelector('svg').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.35;
   b.classList.remove('grow');b.classList.add('pop');popBurst(x,y,cols);splash(x,y,cols);
   setTimeout(()=>applyMood(m,'pop'),60);
@@ -757,7 +751,8 @@ $$('.bal').forEach(b=>b.addEventListener('click',()=>{
 /* ---------- SKY: balloons are born at the order block, rise dancing to the mic and burst ---------- */
 let BEATB=0,BLV=0;
 const SKY=(()=>{
-  let frame=0;
+
+  document.body.classList.add('sky');
   const cv=$('#sky'),g=cv.getContext('2d'),KEYS=Object.keys(MOODS),SPR={};
   const sh=c=>`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="192" viewBox="0 0 60 96"><defs><radialGradient id="s" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs><path d="M30 74c-5 6 5 10 0 15s5 6 0 7" stroke="#F4F1EA" stroke-opacity=".55" stroke-width="1.3" fill="none"/><path d="M30 3C14 3 3 16 3 32c0 19 15 34 24 38l-3 5h12l-3-5c9-4 24-19 24-38C57 16 46 3 30 3z" fill="${c}"/><path d="M30 3C14 3 3 16 3 32c0 19 15 34 24 38l-3 5h12l-3-5c9-4 24-19 24-38C57 16 46 3 30 3z" fill="url(#s)"/><ellipse cx="19" cy="21" rx="4.5" ry="9" fill="#fff" opacity=".6" transform="rotate(-28 19 21)"/><circle cx="25" cy="10" r="1.6" fill="#fff" opacity=".7"/></svg>`;
   KEYS.forEach(k=>{const im=new Image();im.onload=()=>SPR[k]=im;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sh(MOODS[k].c[0]))});
@@ -775,13 +770,10 @@ const SKY=(()=>{
       age:born?0:9,wx:(Math.random()-.5)*W*.5,pop:Math.random()<.25?micY+120+Math.random()*(dist()-300):-1e9,sp:.85+Math.random()*.3,mb:Math.random()<.5}}
   function seed(){geo();const n=Math.round(target());B=[];for(let i=0;i<n;i++)B.push(make(micY+120+Math.random()*(dist()-100),false));
     /* make sure the first screen is not empty */
-    const low=Math.max(micY+120,scrollY+H*.55),high=scrollY+H*.95;
-    if(low<high)for(let i=B.filter(o=>o.y>=low&&o.y<=high).length;i<2;i++){
-      const o=make(low+(high-low)*(.25+.5*i),false);o.pop=-1e9;B.push(o)
-    }}
-  function burst(o,big){const i=B.indexOf(o);if(i<0)return;B.splice(i,1);const cy=o.y-scrollY;if(RM||cy<-80||cy>H+80)return;
+    if(!B.some(o=>o.y<scrollY+H))for(let i=0;i<Math.ceil(D);i++)B.push(make(scrollY+H*.25+Math.random()*H*.7,false))}
+  function burst(o,big){const i=B.indexOf(o);if(i<0)return;B.splice(i,1);const cy=o.y-scrollY;if(cy<-80||cy>H+80)return;
     popBurst(o.x,cy-BASE()*o.s*.25,MOODS[o.k].c,big?(MOB?55:95):(MOB?30:48))}
-  function micHit(o){burst(o,true);if(RM)return;if(!heroOn())return;const mc=$('#mic');mc.animate([{scale:'1'},{scale:'1.16'},{scale:'1'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})}
+  function micHit(o){burst(o,true);if(!heroOn())return;const mc=$('#mic');mc.animate([{scale:'1'},{scale:'1.16'},{scale:'1'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})}
   const heroOn=()=>micY-scrollY>-150&&micY-scrollY<H+150;
   function pulse(o){const ph=(BEATB+o.off)%1;let p=SHAPE[mood](ph);if(BLV)p=Math.max(p,BLV*.8);return p}
   function step(now){
@@ -792,7 +784,7 @@ const SKY=(()=>{
       if(vis===0){const y=Math.min(bot+60,spY2);B.push(Object.assign(make(y,y>=spY),{age:y>=spY?0:9}))}
       else if(vis>D*2.5){const c=B.filter(o=>o.y>top+80&&o.y<bot-80);if(c.length)burst(c[(Math.random()*c.length)|0],false)}}
     if(now>next){next=now+1000+Math.random()*2000;B.push(make(spY+Math.random()*(spY2-spY),true))}
-    const v0=(H/7)/1.3*sf*(RM ? 0.42 : 1);
+    const v0=(H/7)/1.3*sf;
     for(let i=B.length-1;i>=0;i--){const o=B[i];o.age+=dt;
       const pr=Math.min(1,Math.max(0,1-(o.y-micY)/dist())),p=pulse(o);o.p=p;
       o.y-=v0*o.sp*(1+.8*pr)*(.45+1.1*p)*dt;
@@ -802,7 +794,7 @@ const SKY=(()=>{
       o.bx=Math.min(W*.96,Math.max(W*.04,o.bx));
       o.x=o.bx+Math.sin(BEATB*Math.PI+o.ph)*o.amp;
       if(o.y<=micY)micHit(o);else if(o.y<=o.pop)burst(o,false)}
-    draw();frame=requestAnimationFrame(step)}
+    draw();requestAnimationFrame(step)}
   function draw(){g.clearRect(0,0,W,H);const sy=scrollY,bw=BASE();
     for(const o of B){const cy=o.y-sy;if(cy<-160||cy>H+160)continue;const im=SPR[o.k];if(!im)continue;
       const gr=o.age<.7?1-Math.pow(1-o.age/.7,3)*1.0:1,grow=o.age<.7?Math.min(1.12,gr+Math.sin(o.age/.7*Math.PI)*.15):1;
@@ -815,13 +807,7 @@ const SKY=(()=>{
   if(FINE)addEventListener('pointermove',e=>{document.body.classList.toggle('onbal',!!hit(e.clientX,e.clientY))},{passive:true});
   addEventListener('resize',()=>{const ow=W;size();if(Math.abs(ow-W)>4){geo();B.forEach(o=>{o.bx=o.bx/ow*W})}});
   size();
-  return {toggle(on){
-    cancelAnimationFrame(frame);
-    document.body.classList.toggle('sky',on);
-    document.body.classList.remove('onbal');
-    B=[];g.clearRect(0,0,W,H);
-    if(on){last=0;seed();next=performance.now()+800;frame=requestAnimationFrame(step)}
-  }};
+  return {start(){seed();next=performance.now()+800;requestAnimationFrame(step)},count:()=>B.length};
 })();
 
 /* ---------- INTRO: paint burst into title ---------- */
@@ -840,7 +826,7 @@ function targets(){
 }
 let introRun=0;
 function intro(){
-  if(RM){h1.classList.add('on');return}
+
   const run=++introRun;h1.classList.remove('on');fx.style.opacity=1;
   const dpr=sizeCanvas(fx,MOB?1.5:2);cx.setTransform(dpr,0,0,dpr,0,0);
   const hr=$('#hero').getBoundingClientRect(),mr=$('#mic').getBoundingClientRect();
@@ -885,12 +871,12 @@ $('#cards').innerHTML=TARS.map(t=>`<article class="card" data-k="${t.k}" style="
   <ul>${t.li.map(x=>`<li>${x}</li>`).join('')}</ul>
   <button class="cta ${t.k==='vzryv'?'':'ghost'}" data-k="${t.k}">Выбрать</button></article>`).join('');
 function applyTar(k){tar=k;$$('.card').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));$$('#tarChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===k));updPayload()}
-$$('.card .cta').forEach(b=>b.addEventListener('click',()=>{applyTar(b.dataset.k);bulk();$('#zayavka').scrollIntoView({behavior:RM?'auto':'smooth'})}));
+$$('.card .cta').forEach(b=>b.addEventListener('click',()=>{applyTar(b.dataset.k);bulk();$('#zayavka').scrollIntoView({behavior:'smooth'})}));
 
 /* flood reveal */
 const tarSec=$('#tarify'),flood=$('#flood');let fl=0;
 function floodUpd(){const r=tarSec.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));
-  flood.style.setProperty('--r',(RM||MOB?150:p*150)+'%');if(p>.35)tarSec.classList.add('in');fl=0}
+  flood.style.setProperty('--r',(MOB?150:p*150)+'%');if(p>.35)tarSec.classList.add('in');fl=0}
 addEventListener('scroll',()=>{$('.hdr').classList.toggle('sc',scrollY>40);if(!fl){fl=1;requestAnimationFrame(floodUpd)}},{passive:true});floodUpd();
 
 /* ---------- BEFORE/AFTER ---------- */
@@ -945,7 +931,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 
 /* ---------- cursor trail (desktop) ---------- */
-if(FINE&&!RM&&!MOB){
+if(FINE&&!MOB){
   const tc=$('#trail'),tx=tc.getContext('2d');let pts=[],run=false;
   const rs=()=>{const r=sizeCanvas(tc,2);tx.setTransform(r,0,0,r,0,0)};rs();addEventListener('resize',rs);
   addEventListener('pointermove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(!run){run=true;requestAnimationFrame(draw)}},{passive:true});
@@ -983,7 +969,7 @@ function beatLoop(now){
     r.animate([{transform:'scale(.6)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:bl*2200,easing:'cubic-bezier(.1,.6,.3,1)'})}}
   requestAnimationFrame(beatLoop);
 }
-if(!RM){setBeat();requestAnimationFrame(beatLoop)}
+setBeat();requestAnimationFrame(beatLoop);
 
 /* pause when hidden */
 document.addEventListener('visibilitychange',()=>{if(!AC)return;
@@ -995,20 +981,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;
 /* start */
 applyMood(mood,false);applyTar(tar);
 let played=false;try{played=sessionStorage.getItem('fe_intro')==='1'}catch(e){}
-const flight=$('#flight');
-let flying=true;
-try{const pref=localStorage.getItem('mf-flight');if(pref!==null)flying=pref==='on'}catch{}
-function showFlight(){
-  SKY.toggle(flying);
-  flight.textContent=flying?'Остановить шары':'Включить полёт шаров';
-}
-flight.hidden=false;
-flight.onclick=()=>{
-  flying=!flying;
-  try{localStorage.setItem('mf-flight',flying?'on':'off')}catch{}
-  showFlight();
-};
-showFlight();
+SKY&&SKY.start();
 const go=()=>{if(played){h1.classList.add('on')}else{intro();try{sessionStorage.setItem('fe_intro','1')}catch(e){}}};
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>setTimeout(go,350));
 })();
