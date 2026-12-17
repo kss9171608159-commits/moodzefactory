@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Фабрика эмоций">
 <meta property="og:title" content="Фабрика эмоций · Звук и реклама, которые продают">
-<meta property="og:description" content="Три звуковых демо для бизнеса. Аудиоролики, мелодии бренда, песни на заказ, баннеры и сайты.">
+<meta property="og:description" content="Послушайте четыре песни проекта «Волга 63». Аудиоролики, мелодии бренда, песни на заказ, баннеры и сайты.">
 <link rel="canonical" href="https://moodzefactory.ru/">
 <meta property="og:url" content="https://moodzefactory.ru/">
 <meta property="og:image" content="https://moodzefactory.ru/img/og.jpg">
@@ -308,12 +308,12 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
 @media(max-width:520px),(min-width:761px) and (max-width:1050px){#moodChips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:385px){.zay{padding:16px}.zay .h2{font-size:24px}.msgr a{padding:10px;font-size:13px}.chip{font-size:13px;padding:9px 11px}}
 
-#listen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,4vw,58px);max-width:1030px;margin:40px auto 55px;scroll-margin-top:96px}
-#listen figure{margin:0;min-width:0;scroll-margin-top:94px}
-#listen video{display:block;width:100%;aspect-ratio:9/16;background:#16161b;border-radius:24px;border:1px solid var(--line)}
-#listen figcaption{font:400 clamp(16px,1.6vw,22px)/1.3 "Dela Gothic One";margin-top:16px}
-#listen p{font:300 15px/1.5 "Moodze Text";margin:8px 0 0;color:var(--mut)}
-@media(max-width:680px){#listen{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 18px;gap:16px;margin:24px 0}#listen figure{flex:0 0 min(79%,300px);scroll-snap-align:start}}
+#listen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px auto 60px;max-width:1100px}
+#listen figure{margin:0;min-width:0;padding:clamp(16px,2.3vw,30px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--tone) 17%,transparent),transparent 69%),#15151b;display:flex;flex-direction:column;scroll-margin-top:110px}
+#listen figcaption{font:400 clamp(18px,2vw,26px)/1.3 "Dela Gothic One";margin:12px 0 20px}
+#listen small{display:flex;justify-content:space-between;color:var(--tone);font-size:15px;gap:8px}
+#listen audio{margin-top:auto;width:100%;height:44px;color-scheme:dark}
+@media(max-width:740px){#listen{grid-template-columns:1fr;gap:12px;margin-bottom:38px}}
 </style>
 </head>
 <body data-mood="pas">
@@ -385,13 +385,15 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
 <section class="sec" id="works" style="padding-top:0" data-bt>
   <div class="wrap">
     <p class="kick">Работы</p>
+    <h2 class="h2 rv">Послушайте песни</h2>
+    <p class="sub rv">Четыре фрагмента проекта «Волга 63». Музыка и вокал созданы с помощью ИИ. При запуске песни фоновая музыка выключится.</p>
+    <div id="listen" role="region" aria-label="Песни проекта Волга 63">
+      <figure id="song-brother" style="--tone:#ffba39"><small>Песня в подарок<span>0:21</span></small><figcaption>С днём рождения, братан!</figcaption><audio controls preload="none" aria-label="С днём рождения, братан!" src="audio/brother.mp3"></audio></figure>
+      <figure id="song-home" style="--tone:#ff609a"><small>Акустическая поп-баллада<span>0:28</span></small><figcaption>Домой к тебе</figcaption><audio controls preload="none" aria-label="Домой к тебе" src="audio/home.mp3"></audio></figure>
+      <figure id="song-fire" style="--tone:#ff7358"><small>Рок-баллада<span>0:23</span></small><figcaption>Ты хранила огонь</figcaption><audio controls preload="none" aria-label="Ты хранила огонь" src="audio/fire.mp3"></audio></figure>
+      <figure id="song-road" style="--tone:#65cfff"><small>Ночной трек для видео<span>0:12</span></small><figcaption>Магистраль</figcaption><audio controls preload="none" aria-label="Магистраль" src="audio/road.mp3"></audio></figure>
+    </div>
     <h2 class="h2 rv">Работы и идеи</h2>
-    <p class="sub rv">Три деморолика по 16 секунд. Включите звук в плеере и послушайте, как меняется характер музыки. Это авторские примеры, без упоминания заказчиков.</p>
-    <div id="listen" role="region" aria-label="Демонстрационные ролики" tabindex="0">
-<figure id="demo-coffee"><video aria-label="Два утра за кофе" controls playsinline preload="none" width="450" style="height:auto" poster="demos/01.jpg" src="demos/01.mp4"></video><figcaption>Два утра за кофе</figcaption><p>Одна мелодия для двух сортов. Сравните первую чашку со второй.</p></figure>
-<figure id="demo-lesson"><video aria-label="От стола до сцены" controls playsinline preload="none" width="450" style="height:auto" poster="demos/06.jpg" src="demos/06.mp4"></video><figcaption>От стола до сцены</figcaption><p>Постукивание пальцами превращается в бит. Так начинается приглашение на урок музыки.</p></figure>
-<figure id="demo-water"><video aria-label="После рабочего дня" controls playsinline preload="none" width="450" style="height:auto" poster="demos/08.jpg" src="demos/08.mp4"></video><figcaption>После рабочего дня</figcaption><p>Щелчок клавиши сменяется шумом воды. Звуковой эскиз для термального комплекса.</p></figure>
-</div>
     <div class="works" id="worksList"></div>
     <div class="exg rv" aria-label="Примеры баннеров и видео">
       <figure><video src="img/ex/gift.mp4" poster="img/ex/gift-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Видеобаннер для магазина подарков, пример"></video><figcaption>Видео · магазин подарков</figcaption></figure>
@@ -661,7 +663,7 @@ function setMusic(m){
       g.linearRampToValueAtTime(1,t+2)}
     else{g.linearRampToValueAtTime(0,t+2);const kk=k;setTimeout(()=>{if(mood!==kk){seq[kk].on=false;trackEl[kk]&&trackEl[kk].pause()}},2200)}}
 }
-const demoPlayers=Array.from(document.querySelectorAll('#listen video'));
+const demoPlayers=Array.from(document.querySelectorAll('#listen audio'));
 demoPlayers.forEach(video=>video.addEventListener('play',()=>{
   demoPlayers.forEach(other=>{if(other!==video)other.pause()});
   userMuted=true;
@@ -801,7 +803,7 @@ const SKY=(()=>{
       const w=bw*o.s*grow,h=w*1.6,p=o.p||0,sx=1.05-.13*p,syy=.9+.24*p,tilt=Math.cos(BEATB*Math.PI+o.ph)*o.amp*.006;
       g.save();g.translate(o.x,cy);g.rotate(tilt);g.scale(sx,syy);g.globalAlpha=.94;g.drawImage(im,-w/2,-h*.36,w,h);g.restore()}}
   function hit(cx,cy){const sy=scrollY,bw=BASE();for(let i=B.length-1;i>=0;i--){const o=B[i],w=bw*o.s,dx=(cx-o.x)/(w*.62),dy=(cy-(o.y-sy-w*1.6*.02))/(w*.78);if(dx*dx+dy*dy<1)return o}return null}
-  document.addEventListener('click',e=>{if(e.target.closest('.snd,.hdr,button,a,input,summary,select,textarea,label,video,[role=button]'))return;const o=hit(e.clientX,e.clientY);if(!o)return;
+  document.addEventListener('click',e=>{if(e.target.closest('.snd,.hdr,button,a,input,summary,select,textarea,label,video,audio,[role=button]'))return;const o=hit(e.clientX,e.clientY);if(!o)return;
     e.preventDefault();e.stopPropagation();const m=o.k,cols=MOODS[m].c;firstGesture();popSound();burst(o,true);
     if(heroOn()&&o.y-scrollY<H)splash(e.clientX,e.clientY,cols);setTimeout(()=>applyMood(m,'pop'),60);setTimeout(()=>say(m),420)},true);
   if(FINE)addEventListener('pointermove',e=>{document.body.classList.toggle('onbal',!!hit(e.clientX,e.clientY))},{passive:true});
