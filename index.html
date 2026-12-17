@@ -98,6 +98,7 @@ h1{font-family:"Rubik Wet Paint",sans-serif;font-size:clamp(46px,min(11vw,18vh),
   background:linear-gradient(100deg,var(--c) 10%,var(--c2) 55%,var(--c) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
   background-size:200% 100%;animation:sheen 8s linear infinite;opacity:0;transition:opacity .6s ease}
 h1 span{display:block}
+h1 span+span{margin-top:.27em}
 h1.on{opacity:1}
 @keyframes sheen{to{background-position:-200% 0}}
 .drips{position:absolute;left:8%;right:8%;top:calc(100% - 4px);height:170px;filter:url(#goo);pointer-events:none;z-index:-1;opacity:0;transition:opacity 1s .2s}
@@ -171,7 +172,7 @@ body.sky .moods{position:absolute;width:1px;height:1px;overflow:hidden;clip-path
 .card .what{margin:8px 0 0;font-weight:500}
 .card .tag{margin:14px 0 0;color:var(--mut);font-size:16px;min-height:72px}
 .card .pr{margin-top:20px;font:400 clamp(24px,2.2vw,32px) "Dela Gothic One"}
-.card .pr s{font:300 15px "Moodze Text",Unbounded;color:var(--mut);margin-left:10px;text-decoration-thickness:1.5px}
+.card .pr s{display:inline-block;white-space:nowrap;font:300 15px "Moodze Text",Unbounded;color:var(--mut);margin-inline-start:8px;text-decoration-thickness:1.5px}
 .card .pr small{font:300 14px "Moodze Text",Unbounded;color:var(--mut);margin-right:6px}
 .badge{display:inline-block;margin-top:10px;font:400 11px/1.3 "Rubik Mono One";scale:calc(1 + var(--p)*.07);transform-origin:left center;padding:5px 10px;border-radius:99px;background:var(--c);color:#0A0A0C;transition:background .6s;align-self:flex-start}
 .card ul{list-style:none;padding:0;margin:20px 0 24px;font-size:15px}
@@ -195,6 +196,10 @@ body.sky .moods{position:absolute;width:1px;height:1px;overflow:hidden;clip-path
 .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .svc{position:relative;border-radius:24px;padding:26px 24px;border:1px solid var(--line);background:#0d0d10;overflow:hidden;isolation:isolate}
 .svc::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(30% 30% at 70% 20%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%);opacity:calc(.35 + var(--p)*.5);transition:background .6s}
+.svc{display:flex;flex-direction:column;align-items:flex-start}
+.svc p{padding-bottom:16px}
+.service-link{margin-top:auto;padding:10px 0;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.service-link:hover{color:var(--c)}
 .svc svg{width:58px;height:58px;display:block;margin-bottom:18px;scale:calc(1 + var(--p)*.14);transform-origin:left bottom;color:var(--c);transition:color .6s}
 .svc:nth-child(even) svg{scale:calc(1 + var(--q)*.14)}
 .svc h3{font-size:clamp(19px,1.6vw,24px);text-transform:uppercase}
@@ -364,8 +369,8 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
 </section>
 
 <div class="mq" aria-hidden="true" data-bt><div>
-  <span>Аудиоролики</span><em>✺</em><span>Мелодии бренда</span><em>✺</em><span>Песни на заказ</span><em>✺</em><span>Музыка для бизнеса</span><em>✺</em><span>Баннеры и афиши</span><em>✺</em><span>Сайты</span><em>✺</em><span>Самара и вся Россия</span><em>✺</em>
-  <span>Аудиоролики</span><em>✺</em><span>Мелодии бренда</span><em>✺</em><span>Песни на заказ</span><em>✺</em><span>Музыка для бизнеса</span><em>✺</em><span>Баннеры и афиши</span><em>✺</em><span>Сайты</span><em>✺</em><span>Самара и вся Россия</span><em>✺</em>
+  <span>Аудиоролики</span><em>✺</em><span>Мелодии бренда</span><em>✺</em><span>Песни на заказ</span><em>✺</em><span>Музыка для бизнеса</span><em>✺</em><span>Баннеры и афиши</span><em>✺</em><span>Сайты</span><em>✺</em><span>По всей России</span><em>✺</em>
+  <span>Аудиоролики</span><em>✺</em><span>Мелодии бренда</span><em>✺</em><span>Песни на заказ</span><em>✺</em><span>Музыка для бизнеса</span><em>✺</em><span>Баннеры и афиши</span><em>✺</em><span>Сайты</span><em>✺</em><span>По всей России</span><em>✺</em>
 </div></div>
 
 <section class="sec" id="ba" data-bt>
@@ -410,24 +415,25 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
   <div class="wrap">
     <p class="kick">Ещё умею</p>
     <h2 class="h2 rv">Баннеры, сайты и боты</h2>
+    <p class="sub rv">Можно заказать отдельно. Напишите в ВК, что нужно и к какой дате. Я рассчитаю стоимость.</p>
     <div class="svcs">
       <article class="svc rv">
         <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="46" height="40" rx="6"/><path d="M6 39l13-12 10 9 8-7 15 12"/><circle cx="40" cy="20" r="4.5" fill="currentColor"/></svg>
         <h3>Баннеры и афиши</h3>
-        <p>Посты, сторис, обложки сообщества и афиши в одном стиле с вашим звуком.</p>
-        <span class="badge">Цена после описания задачи</span>
+        <p>Оформлю афишу для мероприятия и адаптирую её для поста, истории или обложки сообщества.</p>
+        <a class="service-link" href="https://vk.me/moodzefactory" target="_blank" rel="noopener">Обсудить дизайн в ВК ↗</a>
       </article>
       <article class="svc rv">
         <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="48" height="42" rx="6"/><path d="M5 18h48"/><circle cx="11" cy="13" r="1.6" fill="currentColor"/><circle cx="17" cy="13" r="1.6" fill="currentColor"/><path d="M14 30h18M14 38h12"/><circle cx="42" cy="34" r="6" fill="currentColor"/></svg>
         <h3>Сайт-визитка</h3>
         <p>Яркий сайт с музыкой и эффектами, как этот. Клиенты пишут вам сразу в мессенджер.</p>
-        <span class="badge">Цена после описания задачи</span>
+        <a class="service-link" href="https://vk.me/moodzefactory" target="_blank" rel="noopener">Обсудить сайт в ВК ↗</a>
       </article>
       <article class="svc rv">
         <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h42v26H26l-11 9v-9H8z"/><circle cx="21" cy="25" r="2.4" fill="currentColor"/><circle cx="29" cy="25" r="2.4" fill="currentColor"/><circle cx="37" cy="25" r="2.4" fill="currentColor"/></svg>
         <h3>Бот для заявок</h3>
         <p>Бот во ВКонтакте сразу отвечает клиенту и передаёт заявку вам.</p>
-        <span class="badge">Цена после описания задачи</span>
+        <a class="service-link" href="https://vk.me/moodzefactory" target="_blank" rel="noopener">Обсудить бота в ВК ↗</a>
       </article>
     </div>
   </div>
@@ -452,7 +458,8 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
     <div class="rv">
       <p class="kick">Кто делает</p>
       <h2 class="h2">Станислав</h2>
-      <p><b>Делаю рекламу для бизнеса и знаю, как звук продаёт.</b> Пишу сценарии, подбираю музыку и голос, свожу ролики, рисую баннеры и афиши, делаю сайты. Работаю с Самарой и всей Россией.</p>
+      <p><b>Делаю рекламу для бизнеса и знаю, как звук продаёт.</b> Пишу сценарии, подбираю музыку и голос, свожу ролики, рисую баннеры и афиши, делаю сайты. Я из Самары, работаю по всей России.</p>
+      <p><a href="tel:+79171608159">+7 917 160-81-59</a></p>
     </div>
   </div>
 </section>
@@ -477,7 +484,7 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
       <details><summary>Как быстро?</summary><p>Аудиоролик от 2 рабочих дней, комплект от 3, песня от 5. Если горит, скажите: постараюсь быстрее.</p></details>
       <details><summary>Сколько правок?</summary><p>Две правки входят в цену. Обычно хватает одной.</p></details>
       <details><summary>Можно использовать на радио и в соцсетях?</summary><p>Да. По договору вы получаете право использовать работу в своей рекламе: в зале, в соцсетях и на сайте. Для эфира на радио беру музыку только с коммерческой лицензией и готовлю файл по требованиям станции.</p></details>
-      <details><summary>Как с вами связаться?</summary><p>Напишите во ВКонтакте. На сайте ничего вводить не нужно, ваши данные остаются только в переписке.</p></details>
+      <details><summary>Как с вами связаться?</summary><p>Напишите мне во ВКонтакте или позвоните по номеру внизу страницы. Если хотите, соберите текст заявки на сайте и отправьте его в чат ВК.</p></details>
       <details><summary>Как оплатить?</summary><p>Предоплата 50 %, остальное после того, как вы примете работу.</p></details>
     </div>
   </div>
@@ -505,7 +512,7 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
           <p class="payload">Текст заявки для ВК: <b id="pl"></b></p>
           <button type="button" id="copyOrder" style="background:transparent;color:inherit;font:inherit;border:1px solid currentColor;border-radius:24px;padding:10px 16px;cursor:pointer">Скопировать заявку</button>
           <p id="copyState" role="status" style="margin:8px 0;line-height:1.5">Скопируйте текст, откройте ВКонтакте и отправьте его в чат.</p>
-          <p class="nodata">Ваш текст остаётся на странице. Вставьте его в диалог ВК и отправьте сами.</p>
+          <p class="nodata">Заявка не отправляется автоматически.</p>
         </div>
       </div>
     </div>
@@ -516,7 +523,7 @@ body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.g
 <footer>
   <div class="wrap">
     <div><b>Фабрика эмоций</b>Звук и реклама для бизнеса<br>moodzefactory.ru</div>
-    <div>Работаю по всей России</div>
+    <div>Работаю по всей России<br><a href="tel:+79171608159">+7 917 160-81-59</a></div>
     <div><a href="#zayavka">Обсудить задачу</a><br><a href="#top">Наверх</a></div>
   </div>
 </footer>
@@ -762,7 +769,8 @@ const SKY=(()=>{
   const D=MOB?2.6:4;                      /* balloons per screen */
   const BASE=()=>(MOB?36:52);
   function size(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,MOB?1.5:2);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
-  function geo(){const sy=scrollY,m=$('#mic').getBoundingClientRect(),a=$('#moodChips').getBoundingClientRect(),b=$('#tarChips').getBoundingClientRect(),z=$('#zayavka .zay').getBoundingClientRect();
+  let titleTop=0,leadBottom=0;
+  function geo(){titleTop=$('#h1').getBoundingClientRect().top+scrollY;leadBottom=$('.lead').getBoundingClientRect().bottom+scrollY;const sy=scrollY,m=$('#mic').getBoundingClientRect(),a=$('#moodChips').getBoundingClientRect(),b=$('#tarChips').getBoundingClientRect(),z=$('#zayavka .zay').getBoundingClientRect();
     micX=m.left+m.width/2;micY=m.top+sy+m.height*.32;spY=Math.min(a.top,b.top)+sy;spY2=Math.max(a.bottom,b.bottom)+sy+30;spX0=z.left+30;spX1=z.right-30}
   const dist=()=>Math.max(400,spY-micY);
   const target=()=>D*dist()/H;
@@ -801,12 +809,15 @@ const SKY=(()=>{
     for(const o of B){const cy=o.y-sy;if(cy<-160||cy>H+160)continue;const im=SPR[o.k];if(!im)continue;
       const gr=o.age<.7?1-Math.pow(1-o.age/.7,3)*1.0:1,grow=o.age<.7?Math.min(1.12,gr+Math.sin(o.age/.7*Math.PI)*.15):1;
       const w=bw*o.s*grow,h=w*1.6,p=o.p||0,sx=1.05-.13*p,syy=.9+.24*p,tilt=Math.cos(BEATB*Math.PI+o.ph)*o.amp*.006;
-      g.save();g.translate(o.x,cy);g.rotate(tilt);g.scale(sx,syy);g.globalAlpha=.94;g.drawImage(im,-w/2,-h*.36,w,h);g.restore()}}
+      g.save();g.translate(o.x,cy);g.rotate(tilt);g.scale(sx,syy);const fade=Math.min(1,Math.max(0,(o.y-titleTop+60)/60));
+      g.globalAlpha=.94-fade*.69+.12*Math.min(1,Math.max(0,(o.y-leadBottom)/80));
+      g.drawImage(im,-w/2,-h*.36,w,h);g.restore()}}
   function hit(cx,cy){const sy=scrollY,bw=BASE();for(let i=B.length-1;i>=0;i--){const o=B[i],w=bw*o.s,dx=(cx-o.x)/(w*.62),dy=(cy-(o.y-sy-w*1.6*.02))/(w*.78);if(dx*dx+dy*dy<1)return o}return null}
-  document.addEventListener('click',e=>{if(e.target.closest('.snd,.hdr,button,a,input,summary,select,textarea,label,video,audio,[role=button]'))return;const o=hit(e.clientX,e.clientY);if(!o)return;
+  const control='.snd,.hdr,button,a,input,summary,select,textarea,label,video,audio,[role=button]';
+  document.addEventListener('click',e=>{if(e.target.closest(control))return;const o=hit(e.clientX,e.clientY);if(!o)return;
     e.preventDefault();e.stopPropagation();const m=o.k,cols=MOODS[m].c;firstGesture();popSound();burst(o,true);
     if(heroOn()&&o.y-scrollY<H)splash(e.clientX,e.clientY,cols);setTimeout(()=>applyMood(m,'pop'),60);setTimeout(()=>say(m),420)},true);
-  if(FINE)addEventListener('pointermove',e=>{document.body.classList.toggle('onbal',!!hit(e.clientX,e.clientY))},{passive:true});
+  if(FINE)addEventListener('pointermove',e=>{document.body.classList.toggle('onbal',!e.target.closest(control)&&!!hit(e.clientX,e.clientY))},{passive:true});
   addEventListener('resize',()=>{const ow=W;size();if(Math.abs(ow-W)>4){geo();B.forEach(o=>{o.bx=o.bx/ow*W})}});
   size();
   return {start(){seed();next=performance.now()+800;requestAnimationFrame(step)},count:()=>B.length};
@@ -869,7 +880,7 @@ $('#mic').addEventListener('click',()=>{firstGesture();bulk();intro();setTimeout
 $('#cards').innerHTML=TARS.map(t=>`<article class="card" data-k="${t.k}" style="--lvl:${t.lvl}"><div class="paint"></div>
   <div class="lv">${[1,2,3,4].map(i=>`<u class="${i<=t.lvl?'f':''}"></u>`).join('')}</div>
   <h3>${t.what}</h3><p class="what">Тариф «${t.n}»</p><p class="tag">${t.tag}</p>
-  <div class="pr"><small>от</small>${t.pr}${t.old?`<s>${t.old}</s>`:''}</div><span class="badge">${t.b}</span>
+  <div class="pr"><span style="white-space:nowrap"><small>от</small>${t.pr}</span>${t.old?`<s>${t.old}</s>`:''}</div><span class="badge">${t.b}</span>
   <ul>${t.li.map(x=>`<li>${x}</li>`).join('')}</ul>
   <button class="cta ${t.k==='vzryv'?'':'ghost'}" data-k="${t.k}">Выбрать</button></article>`).join('');
 function applyTar(k){tar=k;$$('.card').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));$$('#tarChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===k));updPayload()}
