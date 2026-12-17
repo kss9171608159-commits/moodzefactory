@@ -298,6 +298,19 @@ footer b{display:block;color:var(--tx);font:400 22px "Rubik Wet Paint";margin-bo
   *,*::before,*::after{animation:none!important;transition:none!important;--p:0!important;--q:0!important}
   h1{opacity:1}.drips{display:none}.rv,.card{opacity:1;transform:none}
 }
+
+#moodChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 16px}
+#moodChips .bc{width:100%;padding:5px 0;font:300 12px "Moodze Text";color:var(--tx);border-radius:16px}
+#moodChips .bc[aria-pressed=true]{border-color:var(--m);background:#ffffff0a}
+#moodChips svg{width:32px;margin:auto}
+.pick label,.pick p{display:block;font:500 16px "Moodze Text";margin:12px 0;color:var(--tx)}
+#feeling{font:300 15px/1.5 "Moodze Text";color:var(--mut)}
+#place,#goal{background:#17171b;border:1px solid #ffffff38;border-radius:16px;color:var(--tx);font:300 16px/1.5 "Moodze Text";padding:12px;width:100%;resize:vertical}
+.zay-grid>*,.pick{min-width:0}.payload{font:300 16px/1.6 "Moodze Text";color:var(--mut)}.payload b{display:block;white-space:pre-line;overflow-wrap:anywhere;font-weight:300;color:var(--tx);margin:12px 0}
+.msgr-col{display:flex;flex-direction:column;align-items:stretch}.msgr-col .msgr{order:2}.msgr-col .nodata{order:3}
+body[data-mood=phonk] .chip[aria-pressed=true],body[data-mood=phonk] .cta:not(.ghost){color:white}
+@media(max-width:520px),(min-width:761px) and (max-width:1050px){#moodChips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:385px){.zay{padding:16px}.zay .h2{font-size:24px}.msgr a{padding:10px;font-size:13px}.chip{font-size:13px;padding:9px 11px}}
 </style>
 </head>
 <body data-mood="pas">
@@ -386,7 +399,7 @@ footer b{display:block;color:var(--tx);font:400 22px "Rubik Wet Paint";margin-bo
 <section class="sec" id="more" style="padding-top:0" data-bt>
   <div class="wrap">
     <p class="kick">Ещё умею</p>
-    <h2 class="h2 rv">Картинка и сайт к вашему звуку</h2>
+    <h2 class="h2 rv">Баннеры, сайты и боты</h2>
     <div class="svcs">
       <article class="svc rv">
         <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="46" height="40" rx="6"/><path d="M6 39l13-12 10 9 8-7 15 12"/><circle cx="40" cy="20" r="4.5" fill="currentColor"/></svg>
@@ -450,7 +463,7 @@ footer b{display:block;color:var(--tx);font:400 22px "Rubik Wet Paint";margin-bo
     <p class="kick">Вопросы</p>
     <h2 class="h2 rv">Коротко о главном</h2>
     <div class="faq">
-      <details><summary>Сколько стоит?</summary><p>Цены на тарифах стартовые. Точную сумму называю после того, как вы опишете задачу. До 26 декабря на отдельные услуги скидка 50 %, она уже учтена в ценах. Новогодний комплект от 12 900 ₽.</p></details>
+      <details><summary>Сколько стоит?</summary><p>Цены на тарифах стартовые. Точную сумму называю после того, как вы опишете задачу. До 26 декабря на отдельные услуги скидка 50 %, она уже учтена в ценах. Рекламный комплект от 12 900 ₽.</p></details>
       <details><summary>Как быстро?</summary><p>Аудиоролик от 2 рабочих дней, комплект от 3, песня от 5. Если горит, скажите: постараюсь быстрее.</p></details>
       <details><summary>Сколько правок?</summary><p>Две правки входят в цену. Обычно хватает одной.</p></details>
       <details><summary>Можно использовать на радио и в соцсетях?</summary><p>Да. По договору вы получаете право использовать работу в своей рекламе: в зале, в соцсетях и на сайте. Для эфира на радио беру музыку только с коммерческой лицензией и готовлю файл по требованиям станции.</p></details>
@@ -467,18 +480,22 @@ footer b{display:block;color:var(--tx);font:400 22px "Rubik Wet Paint";margin-bo
       <h2 class="h2">Напишите<br>во&nbsp;ВКонтакте</h2>
       <div class="zay-grid">
         <div>
-          <p class="sub" style="margin-top:0">Выберите настроение и тариф, и я сразу пойму, что вам нужно. Можно и ничего не выбирать, просто напишите.</p>
-          <div class="pick" style="margin-top:24px"><p>Настроение</p><div class="chips" id="moodChips"></div></div>
-          <div class="pick"><p>Тариф</p><div class="chips" id="tarChips"></div></div>
+          <div class="pick"><p>1. Что создаём?</p><div class="chips" id="tarChips"></div></div>
+          <div class="pick"><p>2. Как это должно звучать?</p><div class="chips" id="moodChips"></div>
+          <button type="button" class="chip" id="surprise" aria-pressed="false">Удивите меня</button>
+          <p id="feeling" aria-live="polite"></p></div>
+          <div class="pick"><label for="place">3. Где будет звучать?</label>
+          <select id="place"><option>В соцсетях</option><option>В зале или магазине</option><option>На мероприятии</option><option>На радио</option><option>На нескольких площадках</option><option>Пока решаем</option></select>
+          <label for="goal">Для кого и зачем?</label><textarea rows="3" maxlength="380" id="goal" placeholder="Например, хотим познакомить гостей кофейни с новым сортом кофе."></textarea></div>
         </div>
         <div class="msgr-col">
           <div class="msgr" style="margin-top:0">
             <a href="#zayavka" data-k="vk"><i style="background:#0077FF">ВК</i>ВКонтакте<small>→</small></a>
           </div>
-          <p class="payload">Текст заявки для ВК: <b id="pl">Страсть · Взрыв</b></p>
+          <p class="payload">Текст заявки для ВК: <b id="pl"></b></p>
           <button type="button" id="copyOrder" style="background:transparent;color:inherit;font:inherit;border:1px solid currentColor;border-radius:24px;padding:10px 16px;cursor:pointer">Скопировать заявку</button>
           <p id="copyState" role="status" style="margin:8px 0;line-height:1.5">Скопируйте текст, откройте ВКонтакте и отправьте его в чат.</p>
-          <p class="nodata">На сайте нет форм и счётчиков: он ничего не собирает. Вы пишете мне напрямую во ВКонтакте.</p>
+          <p class="nodata">Ваш текст остаётся на странице. Вставьте его в диалог ВК и отправьте сами.</p>
         </div>
       </div>
     </div>
@@ -505,14 +522,19 @@ const FINE=matchMedia('(pointer:fine)').matches;
 const MOB=innerWidth<760;
 /* ссылки на мессенджеры: вставить после регистрации, например vk:'https://vk.me/имя_сообщества' */
 const LINKS={vk:'https://vk.me/moodzefactory'};
-const MOODS={pas:{n:'Страсть',c:['#FF2D75','#8A1CFF','#FF7AA8']},joy:{n:'Радость',c:['#FFD23F','#FF8A00','#FFF1A8']},drive:{n:'Драйв',c:['#FF6A1F','#FF1F3D','#FFB27A']},trust:{n:'Доверие',c:['#4C6BFF','#2BD4C4','#A9B8FF']},beat:{n:'Энергия',c:['#22F06A','#C6FF1A','#A8FFD0']},phonk:{n:'Фонк',c:['#1F35E0','#7B3BFF','#6FD3FF']}};
+const MOODS={pas:{n:'Романтика',c:['#FF2D75','#8A1CFF','#FF7AA8']},joy:{n:'Праздник',c:['#FFD23F','#FF8A00','#FFF1A8']},drive:{n:'Драйв',c:['#FF6A1F','#FF1F3D','#FFB27A']},trust:{n:'Спокойствие',c:['#4C6BFF','#2BD4C4','#A9B8FF']},beat:{n:'Вдохновение',c:['#22F06A','#C6FF1A','#A8FFD0']},phonk:{n:'Дерзость',c:['#1F35E0','#7B3BFF','#6FD3FF']}};
 const TARS=[
  {k:'impuls',n:'Импульс',lvl:1,what:'Аудиоролик',tag:'Короткий точный удар: 15–30 секунд, после которых вас запоминают.',pr:'3 950 ₽',old:'7 900 ₽',b:'−50 % до 26 декабря',li:['Два варианта сценария','Озвучка, музыка и сведение','Версии для зала, соцсетей и мессенджеров','Две правки, готово за 2 рабочих дня']},
- {k:'atmos',n:'Атмосфера',lvl:2,what:'Трек без слов или мелодия бренда',tag:'Музыка, в которой хочется остаться, или короткая тема, по которой вас узнают с первых нот.',pr:'4 950 ₽',old:'9 900 ₽',b:'−50 % до 26 декабря',li:['Трек 1–3 минуты под ваш бренд','Или мелодия бренда от 7\u00a0500\u00a0₽ вместо 15\u00a0000\u00a0₽','Короткая версия для звонков и сторис','Права на использование в рекламе']},
- {k:'vzryv',n:'Взрыв',lvl:3,what:'Новогодний комплект',tag:'Всё сразу: звук, картинка и движение в одном стиле. Только до 26 декабря.',pr:'12 900 ₽',b:'Только до 26 декабря',li:['Аудиоролик 15–30 секунд','Три баннера: пост, сторис, обложка ВК','Видеоролик 15 секунд для Клипов ВК и сторис','Одна идея во всём, готово за 3 рабочих дня']},
- {k:'gimn',n:'Гимн',lvl:4,what:'Песня под заказ',tag:'Ваша песня: её запоминают клиенты и поют сотрудники на корпоративе.',pr:'15 000 ₽',old:'30 000 ₽',b:'−50 % до 26 декабря',li:['Текст про ваш бизнес','Музыка и вокал','По две правки текста и звука','Версия без слов для фона']}
+ {k:'atmos',n:'Атмосфера',lvl:2,what:'Музыка для бренда',tag:'Музыка, в которой хочется остаться, или короткая тема, по которой вас узнают с первых нот.',pr:'4 950 ₽',old:'9 900 ₽',b:'−50 % до 26 декабря',li:['Трек 1–3 минуты под ваш бренд','Или мелодия бренда от 7\u00a0500\u00a0₽ вместо 15\u00a0000\u00a0₽','Короткая версия для звонков и сторис','Права на использование в рекламе']},
+ {k:'vzryv',n:'Премьера',lvl:3,what:'Рекламный комплект',tag:'Всё сразу: звук, картинка и движение в одном стиле. Только до 26 декабря.',pr:'12 900 ₽',b:'Только до 26 декабря',li:['Аудиоролик 15–30 секунд','Три баннера: пост, сторис, обложка ВК','Видеоролик 15 секунд для Клипов ВК и сторис','Одна идея во всём, готово за 3 рабочих дня']},
+ {k:'gimn',n:'Хит',lvl:4,what:'Песня на заказ',tag:'Ваша песня: её запоминают клиенты и поют сотрудники на корпоративе.',pr:'15 000 ₽',old:'30 000 ₽',b:'−50 % до 26 декабря',li:['Текст про ваш бизнес','Музыка и вокал','По две правки текста и звука','Версия без слов для фона']}
 ];
-let mood='pas',tar='vzryv';
+const notes={pas:'Мягкая мелодия и тёплые аккорды',joy:'Игривый ритм и яркие акценты',drive:'Быстрый темп и мощный бит',trust:'Ровный ритм и мягкие переходы',beat:'Лёгкая мелодия и ощущение движения',phonk:'Плотный бас и резкие акценты в стиле фонк'};
+const feelings={pas:'мягкое и тёплое, с нежной мелодией',joy:'яркое и весёлое, с праздничным ритмом',drive:'мощное и быстрое, с чётким битом',trust:'спокойное и уверенное, с ровным ритмом',beat:'лёгкое и воодушевляющее, с живой мелодией',phonk:'дерзкое, с плотным басом в стиле фонк'};
+let surprise=false;
+function soundLine(m){return surprise?'Звучание доверяю вам. Предложите свой вариант.':'Звучание — '+feelings[m]+'.'}
+function priceLine(p){return Date.now()<Date.parse('2026-12-27T00:00:00+04:00')&&p?'Ориентир по сайту — от '+p+'.':''}
+let mood='pas',tar='impuls';
 try{const s=sessionStorage.getItem('fe_mood');if(s&&MOODS[s])mood=s}catch(e){}
 
 /* ---------- AUDIO ---------- */
@@ -660,6 +682,7 @@ $('#snd').addEventListener('click',()=>{initAudio();userMuted=soundOn;setSound(!
 
 /* ---------- MOOD ---------- */
 function applyMood(m,fromUser){
+  if(fromUser)surprise=false;
   mood=m;document.body.dataset.mood=m;try{sessionStorage.setItem('fe_mood',m)}catch(e){}
   $$('.bal').forEach(d=>d.setAttribute('aria-pressed',d.dataset.m===m));
   setBeat();
@@ -763,7 +786,7 @@ const SKY=(()=>{
       const w=bw*o.s*grow,h=w*1.6,p=o.p||0,sx=1.05-.13*p,syy=.9+.24*p,tilt=Math.cos(BEATB*Math.PI+o.ph)*o.amp*.006;
       g.save();g.translate(o.x,cy);g.rotate(tilt);g.scale(sx,syy);g.globalAlpha=.94;g.drawImage(im,-w/2,-h*.36,w,h);g.restore()}}
   function hit(cx,cy){const sy=scrollY,bw=BASE();for(let i=B.length-1;i>=0;i--){const o=B[i],w=bw*o.s,dx=(cx-o.x)/(w*.62),dy=(cy-(o.y-sy-w*1.6*.02))/(w*.78);if(dx*dx+dy*dy<1)return o}return null}
-  document.addEventListener('click',e=>{if(e.target.closest('.snd,.hdr,button,a,input,summary,select,textarea,[role=button]'))return;const o=hit(e.clientX,e.clientY);if(!o)return;
+  document.addEventListener('click',e=>{if(e.target.closest('.snd,.hdr,button,a,input,summary,select,textarea,label,[role=button]'))return;const o=hit(e.clientX,e.clientY);if(!o)return;
     e.preventDefault();e.stopPropagation();const m=o.k,cols=MOODS[m].c;firstGesture();popSound();burst(o,true);
     if(heroOn()&&o.y-scrollY<H)splash(e.clientX,e.clientY,cols);setTimeout(()=>applyMood(m,'pop'),60);setTimeout(()=>say(m),420)},true);
   if(FINE)addEventListener('pointermove',e=>{document.body.classList.toggle('onbal',!!hit(e.clientX,e.clientY))},{passive:true});
@@ -828,10 +851,10 @@ $('#mic').addEventListener('click',()=>{firstGesture();bulk();intro();setTimeout
 /* ---------- TARIFFS ---------- */
 $('#cards').innerHTML=TARS.map(t=>`<article class="card" data-k="${t.k}" style="--lvl:${t.lvl}"><div class="paint"></div>
   <div class="lv">${[1,2,3,4].map(i=>`<u class="${i<=t.lvl?'f':''}"></u>`).join('')}</div>
-  <h3>${t.n}</h3><p class="what">${t.what}</p><p class="tag">${t.tag}</p>
+  <h3>${t.what}</h3><p class="what">Тариф «${t.n}»</p><p class="tag">${t.tag}</p>
   <div class="pr"><small>от</small>${t.pr}${t.old?`<s>${t.old}</s>`:''}</div><span class="badge">${t.b}</span>
   <ul>${t.li.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button class="cta ${t.k==='vzryv'?'':'ghost'}" data-k="${t.k}">Хочу так</button></article>`).join('');
+  <button class="cta ${t.k==='vzryv'?'':'ghost'}" data-k="${t.k}">Выбрать</button></article>`).join('');
 function applyTar(k){tar=k;$$('.card').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));$$('#tarChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===k));updPayload()}
 $$('.card .cta').forEach(b=>b.addEventListener('click',()=>{applyTar(b.dataset.k);bulk();$('#zayavka').scrollIntoView({behavior:RM?'auto':'smooth'})}));
 
@@ -851,7 +874,7 @@ const WORKS=[
  {m:'joy',typ:'Афиша',h:'Афиша мероприятия',p:'Афиша для печати и соцсетей.',real:1},
  {m:'joy',typ:'Мелодия бренда',h:'Кофейня',p:'Звонкие колокольчики в начале каждого ролика, в сторис и на кассе: кофейню узнают по звуку.'},
  {m:'pas',typ:'Трек без слов',h:'Салон красоты',p:'Тёплый медленный трек для зала и короткая версия для сторис.'},
- {m:'joy',typ:'Комплект «Взрыв»',h:'Магазин подарков',p:'Новогодняя кампания за неделю: аудиоролик, три баннера и видео в одном стиле.'},
+ {m:'joy',typ:'Комплект «Премьера»',h:'Магазин подарков',p:'Новогодняя кампания за неделю: аудиоролик, три баннера и видео в одном стиле.'},
  {m:'drive',typ:'Аудиоролик',h:'Фитнес-клуб',p:'Энергичный ролик к открытию сезона: 20 секунд для радио и соцсетей.'},
  {m:'trust',typ:'Песня',h:'Строительная компания',p:'Песня к юбилею фирмы про команду и годы работы, с вокалом и без.'}
 ];
@@ -860,13 +883,19 @@ $('#worksList').innerHTML=WORKS.map(w=>`<article class="work rv" style="--wc:${M
   <h3>${w.h}</h3><p>${w.p}</p></article>`).join('');
 
 /* ---------- LEAD ---------- */
-$('#moodChips').innerHTML=Object.entries(MOODS).map(([k,v])=>`<button type="button" class="chip bc" data-v="${k}" style="--m:${v.c[0]}" aria-pressed="false" aria-label="${v.n}">${BALLOON(v.c[0],1)}</button>`).join('');
-$('#tarChips').innerHTML=TARS.map(t=>`<button type="button" class="chip" data-v="${t.k}" aria-pressed="false">${t.n}</button>`).join('');
+$('#moodChips').innerHTML=Object.entries(MOODS).map(([k,v])=>`<button type="button" class="chip bc" data-v="${k}" style="--m:${v.c[0]}" aria-pressed="false" aria-label="${v.n}">${BALLOON(v.c[0],1)}<span>${v.n}</span></button>`).join('');
+$('#tarChips').innerHTML=TARS.map(t=>`<button type="button" class="chip" data-v="${t.k}" aria-pressed="false">${t.what}</button>`).join('');
 $$('#moodChips .chip').forEach(c=>c.addEventListener('click',()=>applyMood(c.dataset.v,true)));
 $$('#tarChips .chip').forEach(c=>c.addEventListener('click',()=>{applyTar(c.dataset.v);bulk()}));
+$('#surprise').onclick=()=>{surprise=!surprise;updPayload()};
+$('#place').onchange=updPayload;
+$('#goal').oninput=updPayload;
 function updPayload(){
-  const tn=TARS.find(t=>t.k===tar)?.n;
-  $('#pl').textContent='Здравствуйте! Хочу обсудить заказ. Настроение: '+MOODS[mood].n+(tn?'. Тариф: '+tn:'')+'. Подскажите сроки и стоимость.';
+  const t=TARS.find(t=>t.k===tar);
+  $('#surprise').setAttribute('aria-pressed',surprise);
+  $$('#moodChips .chip').forEach(c=>c.setAttribute('aria-pressed',!surprise&&c.dataset.v===mood));
+  $('#feeling').textContent=surprise?'Подберу звучание под вашу задачу.':notes[mood]+'.';
+  $('#pl').textContent=['Здравствуйте! Хочу заказать '+({impuls:'аудиоролик',atmos:'музыку для бренда',vzryv:'рекламный комплект',gimn:'песню'})[tar]+'.',soundLine(mood),'Размещение — '+$('#place').value.toLowerCase()+'.',$('#goal').value.trim(),priceLine(t.pr),'Подскажите сроки и итоговую стоимость.'].filter(Boolean).join('\n');
   $('#copyState').textContent='Скопируйте текст, откройте ВКонтакте и отправьте его в чат.';
   $$('.msgr a').forEach(a=>{a.href=LINKS[a.dataset.k];a.target='_blank';a.rel='noopener'});
 }
